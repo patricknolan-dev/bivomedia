@@ -1,0 +1,7 @@
+// The media modal's folder sidebar (post editors). Only what media-modal.js
+// renders: the sidebar itself and the shared toast — not the Media Library
+// app's stylesheet, which used to ride along at 26 KB.
+@use 'tokens';
+@use 'shared';
+@use 'reduced-motion';
+@use 'modal-sidebar';

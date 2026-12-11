@@ -1,0 +1,7 @@
+// App root: border-box sizing inside the BivoMedia screen; loaded by App.vue.
+
+.bivomedia-wrap {
+    * {
+        box-sizing: border-box;
+    }
+}

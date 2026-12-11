@@ -1,0 +1,167 @@
+// Tag manager modal; loaded by TagManagerModal.vue.
+
+.bivomedia-tag-manager-modal {
+    width: 480px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 48px);
+}
+
+.bivomedia-tag-manager-body {
+    padding: 0;
+    overflow-y: auto;
+}
+
+.bivomedia-tag-assign-section {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--bivomedia-ml-border-soft);
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+.bivomedia-tag-assign-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-tag-assign-row {
+    display: flex;
+    gap: 8px;
+}
+
+.bivomedia-tag-assign-select {
+    flex: 1;
+    min-width: 0;
+    min-height: 32px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 7px;
+    padding: 0 8px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+}
+
+.bivomedia-tag-manager-loading,
+.bivomedia-tag-manager-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px 14px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 13px;
+
+    .bivomedia-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.bivomedia-tag-manager-empty .bivomedia-icon {
+    color: var(--bivomedia-ml-empty-icon);
+}
+
+.bivomedia-tag-manager-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.bivomedia-tag-manager-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+
+    & + .bivomedia-tag-manager-row {
+        border-top: 1px solid var(--bivomedia-ml-border-soft);
+    }
+}
+
+.bivomedia-tag-manager-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--bivomedia-ml-text);
+}
+
+.bivomedia-tag-manager-count {
+    flex: 0 0 auto;
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bivomedia-tag-manager-edit-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 30px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 6px;
+    padding: 0 8px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+}
+
+.bivomedia-tag-manager-icon-btn {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bivomedia-ml-muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    .bivomedia-icon {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.bivomedia-tag-manager-icon-btn:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-text);
+}
+
+.bivomedia-tag-manager-icon-btn.danger:hover {
+    background: var(--bivomedia-ml-danger-soft);
+    color: var(--bivomedia-ml-danger);
+}
+
+.bivomedia-tag-manager-footer {
+    display: flex;
+    gap: 8px;
+}
+
+.bivomedia-tag-manager-new-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 32px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 7px;
+    padding: 0 10px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+}
+
+@media (max-width: 782px) {
+    .bivomedia-tag-manager-modal {
+        width: 100%;
+    }
+}

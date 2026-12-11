@@ -1,0 +1,24 @@
+// Custom Scrollbar
+
+.bivomedia-ml-sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.bivomedia-ml-sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.bivomedia-ml-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: var(--bivomedia-ml-wp-border);
+    border-radius: 3px;
+}
+
+.bivomedia-ml-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--bivomedia-ml-wp-border-strong);
+}
+
+/* Firefox scrollbar */
+.bivomedia-ml-sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bivomedia-ml-wp-border) transparent;
+}

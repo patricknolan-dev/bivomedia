@@ -1,0 +1,540 @@
+/**
+ * Frontend gallery. Inherits the theme's type and colour: built from
+ * `currentColor` and custom properties a theme can override on the wrap.
+ */
+
+.bivomedia-gallery-wrap {
+    --bivomedia-g-cols: 3;
+    --bivomedia-g-gap: 10px;
+    --bivomedia-g-radius: 10px;
+    --bivomedia-g-ratio: 4 / 3;
+    /* Diluted from the theme's ink. Muted stops at 92% to stay ≥4.5:1 even
+       on a theme with mid-gray body text. */
+    --bivomedia-g-line: color-mix(in srgb, currentColor 45%, transparent);
+    --bivomedia-g-muted: color-mix(in srgb, currentColor 92%, transparent);
+    --bivomedia-g-surface: color-mix(in srgb, currentColor 6%, transparent);
+    --bivomedia-g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    width: 100%;
+    margin: 0;
+    /* Columns follow the gallery's width, not the screen's. */
+    container: bivomedia-gallery / inline-size;
+}
+
+/* ── Filter bar ───────────────────────────────────────────────────────── */
+
+.bivomedia-gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 clamp(16px, 2.5vw, 24px);
+}
+
+.bivomedia-gallery-filters__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 7px 14px;
+    border: 1px solid var(--bivomedia-g-line);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875em;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+        background-color 180ms var(--bivomedia-g-ease),
+        border-color 180ms var(--bivomedia-g-ease),
+        color 180ms var(--bivomedia-g-ease);
+}
+
+.bivomedia-gallery-filters__btn:hover {
+    border-color: color-mix(in srgb, currentColor 70%, transparent);
+    background: var(--bivomedia-g-surface);
+}
+
+.bivomedia-gallery-filters__btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* A tint of the theme's ink, so it works on dark themes. The doubled border
+   marks the state without relying on the fill. */
+.bivomedia-gallery-filters__btn.is-active {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.bivomedia-gallery-filters__label {
+    font-weight: 600;
+}
+
+.bivomedia-gallery-filters__count {
+    color: var(--bivomedia-g-muted);
+    font-size: 0.86em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Grid ─────────────────────────────────────────────────────────────── */
+
+.bivomedia-gallery {
+    width: 100%;
+    margin: 0;
+}
+
+.bivomedia-gallery--grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bivomedia-g-cols), minmax(0, 1fr));
+    gap: var(--bivomedia-g-gap);
+}
+
+.bivomedia-gallery--masonry {
+    columns: var(--bivomedia-g-cols);
+    column-gap: var(--bivomedia-g-gap);
+}
+
+.bivomedia-gallery__item {
+    margin: 0;
+    padding: 0;
+}
+
+.bivomedia-gallery--masonry .bivomedia-gallery__item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: var(--bivomedia-g-gap);
+    break-inside: avoid;
+}
+
+.bivomedia-gallery__item[hidden] {
+    display: none;
+}
+
+.bivomedia-gallery__link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bivomedia-g-radius);
+    background: var(--bivomedia-g-surface);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.bivomedia-gallery__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 420ms var(--bivomedia-g-ease);
+}
+
+/* Uniform tiles in grid; natural proportions are the point of masonry. */
+.bivomedia-gallery--grid .bivomedia-gallery__img {
+    aspect-ratio: var(--bivomedia-g-ratio);
+    height: 100%;
+    object-fit: cover;
+}
+
+.bivomedia-gallery__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 55%);
+    opacity: 0;
+    transition: opacity 260ms var(--bivomedia-g-ease);
+    pointer-events: none;
+}
+
+a.bivomedia-gallery__link:hover .bivomedia-gallery__img,
+a.bivomedia-gallery__link:focus-visible .bivomedia-gallery__img {
+    transform: scale(1.045);
+}
+
+a.bivomedia-gallery__link:hover .bivomedia-gallery__veil,
+a.bivomedia-gallery__link:focus-visible .bivomedia-gallery__veil {
+    opacity: 1;
+}
+
+a.bivomedia-gallery__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.bivomedia-gallery__caption {
+    margin: 8px 2px 0;
+    color: var(--bivomedia-g-muted);
+    font-size: 0.8125em;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.bivomedia-gallery__empty,
+.bivomedia-gallery__status {
+    margin: 16px 0 0;
+    color: var(--bivomedia-g-muted);
+    font-size: 0.875em;
+}
+
+.bivomedia-gallery__status,
+.bivomedia-gallery__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Filtering re-lays out the grid; fade the survivors back in. */
+.bivomedia-gallery__item.is-entering {
+    animation: bivomedia-gallery-in 320ms var(--bivomedia-g-ease) both;
+}
+
+@keyframes bivomedia-gallery-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+
+/* Container steps, with viewport steps for browsers without container queries. */
+@mixin bivomedia-g-cap-3 {
+    .bivomedia-gallery[data-cols="4"],
+    .bivomedia-gallery[data-cols="5"],
+    .bivomedia-gallery[data-cols="6"] {
+        --bivomedia-g-cols: 3;
+    }
+}
+
+@mixin bivomedia-g-cap-2 {
+    .bivomedia-gallery[data-cols="3"],
+    .bivomedia-gallery[data-cols="4"],
+    .bivomedia-gallery[data-cols="5"],
+    .bivomedia-gallery[data-cols="6"] {
+        --bivomedia-g-cols: 2;
+    }
+}
+
+@mixin bivomedia-g-cap-1 {
+    /* Same specificity as the [data-cols] rules above, so source order wins. */
+    .bivomedia-gallery[data-cols] {
+        --bivomedia-g-cols: 1;
+    }
+
+    .bivomedia-gallery-filters {
+        gap: 6px;
+    }
+
+    .bivomedia-gallery-filters__btn {
+        padding: 6px 11px;
+    }
+}
+
+/* Later steps win: they match the same selectors and come after. */
+@container bivomedia-gallery (max-width: 860px) { @include bivomedia-g-cap-3; }
+@container bivomedia-gallery (max-width: 600px) { @include bivomedia-g-cap-2; }
+@container bivomedia-gallery (max-width: 400px) { @include bivomedia-g-cap-1; }
+
+@supports not (container-type: inline-size) {
+    @media (max-width: 900px) { @include bivomedia-g-cap-3; }
+    @media (max-width: 640px) { @include bivomedia-g-cap-2; }
+    @media (max-width: 420px) { @include bivomedia-g-cap-1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-gallery__img,
+    .bivomedia-gallery__veil,
+    .bivomedia-gallery-filters__btn {
+        transition-duration: 1ms;
+    }
+
+    a.bivomedia-gallery__link:hover .bivomedia-gallery__img,
+    a.bivomedia-gallery__link:focus-visible .bivomedia-gallery__img {
+        transform: none;
+    }
+
+    .bivomedia-gallery__item.is-entering {
+        animation: none;
+    }
+}
+
+/* ── Lightbox ─────────────────────────────────────────────────────────── */
+
+body.bivomedia-lightbox-open {
+    overflow: hidden;
+}
+
+.bivomedia-lightbox {
+    --bivomedia-lb-pad: clamp(12px, 3vw, 28px);
+    --bivomedia-lb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: none;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: var(--bivomedia-lb-pad);
+    background: rgba(9, 10, 12, 0.94);
+    color: #fff;
+}
+
+.bivomedia-lightbox.is-open {
+    display: grid;
+    animation: bivomedia-lightbox-in 200ms var(--bivomedia-lb-ease);
+}
+
+/* Make room for the WP admin bar under the overlay. */
+body.admin-bar .bivomedia-lightbox {
+    padding-top: calc(var(--bivomedia-lb-pad) + 32px);
+}
+
+@media screen and (max-width: 782px) {
+    body.admin-bar .bivomedia-lightbox {
+        padding-top: calc(var(--bivomedia-lb-pad) + 46px);
+    }
+}
+
+@keyframes bivomedia-lightbox-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Top bar ──────────────────────────────────────────────────────────── */
+
+.bivomedia-lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+}
+
+/* Read by screen readers only; the visible counter is aria-hidden. */
+.bivomedia-lightbox .bivomedia-lightbox__status {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+
+.bivomedia-lightbox__counter {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+/* Themes and builders style bare `button`, often with `!important` and on
+   :hover/:focus only, so the defining properties here are important too. */
+.bivomedia-lightbox .bivomedia-lightbox__close,
+.bivomedia-lightbox .bivomedia-lightbox__nav,
+.bivomedia-lightbox .bivomedia-lightbox__close:hover,
+.bivomedia-lightbox .bivomedia-lightbox__nav:hover,
+.bivomedia-lightbox .bivomedia-lightbox__close:focus,
+.bivomedia-lightbox .bivomedia-lightbox__nav:focus,
+.bivomedia-lightbox .bivomedia-lightbox__close:active,
+.bivomedia-lightbox .bivomedia-lightbox__nav:active {
+    display: grid;
+    place-items: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 50% !important;
+    /* Neutral dark stays legible over any image. */
+    background: rgba(0, 0, 0, 0.6) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    font: inherit !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    /* Theme hover-lifts would move the control mid-click. Press feedback
+       uses the separate `scale` property instead. */
+    transform: none !important;
+    position: static !important;
+    inset: auto !important;
+    cursor: pointer;
+    transition:
+        background-color 160ms var(--bivomedia-lb-ease),
+        border-color 160ms var(--bivomedia-lb-ease),
+        scale 160ms var(--bivomedia-lb-ease);
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__close svg,
+.bivomedia-lightbox .bivomedia-lightbox__nav svg {
+    width: 20px !important;
+    height: 20px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bivomedia-lightbox:dir(rtl) .bivomedia-lightbox__nav svg {
+    transform: scaleX(-1);
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__close:hover,
+.bivomedia-lightbox .bivomedia-lightbox__nav:hover {
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    background: rgba(0, 0, 0, 0.82) !important;
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__close:focus-visible,
+.bivomedia-lightbox .bivomedia-lightbox__nav:focus-visible {
+    outline: 2px solid #fff !important;
+    outline-offset: 3px !important;
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__close:active,
+.bivomedia-lightbox .bivomedia-lightbox__nav:active {
+    scale: 0.94;
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__close {
+    width: 44px !important;
+    height: 44px !important;
+    flex: none;
+}
+
+/* ── Stage ────────────────────────────────────────────────────────────── */
+
+.bivomedia-lightbox__figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 0;
+    margin: 0;
+}
+
+.bivomedia-lightbox__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+}
+
+/* Fills the stage and lets object-fit do the fitting; max-height: 100% does
+   not constrain a tall image in a grid area. Sizing is important because a
+   theme's `img { height: auto }` would un-contain it. scale-down so small
+   images keep their natural size. */
+.bivomedia-lightbox .bivomedia-lightbox__img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: scale-down !important;
+    object-position: center !important;
+    opacity: 0;
+    transition: opacity 220ms var(--bivomedia-lb-ease);
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__img.is-loaded {
+    opacity: 1;
+}
+
+/* A flex row places the arrows without margins or transforms. Click-through,
+   so the space between them still closes the lightbox. */
+.bivomedia-lightbox .bivomedia-lightbox__navs {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.bivomedia-lightbox.has-nav .bivomedia-lightbox__navs {
+    display: flex;
+}
+
+.bivomedia-lightbox .bivomedia-lightbox__nav {
+    position: static !important;
+    width: 46px !important;
+    height: 46px !important;
+    flex: none;
+    pointer-events: auto;
+}
+
+
+
+.bivomedia-lightbox__caption {
+    margin: 0;
+    padding: 0 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.bivomedia-lightbox__caption[hidden] {
+    display: none;
+}
+
+/* Narrow screens: arrows overlap the image, so quieten them but keep 44px. */
+@media (max-width: 600px) {
+    .bivomedia-lightbox .bivomedia-lightbox__nav {
+        width: 44px !important;
+        height: 44px !important;
+        background: rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .bivomedia-lightbox .bivomedia-lightbox__nav svg {
+        width: 17px !important;
+        height: 17px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-lightbox.is-open {
+        animation: none;
+    }
+
+    .bivomedia-lightbox .bivomedia-lightbox__img {
+        transition: none;
+        opacity: 1;
+    }
+
+    .bivomedia-lightbox .bivomedia-lightbox__close,
+    .bivomedia-lightbox .bivomedia-lightbox__nav {
+        transition: none;
+    }
+
+    .bivomedia-lightbox .bivomedia-lightbox__close:active,
+    .bivomedia-lightbox .bivomedia-lightbox__nav:active {
+        scale: 1;
+    }
+}

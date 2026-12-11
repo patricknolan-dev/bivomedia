@@ -1,0 +1,228 @@
+// Admin shell: top bar, sidebar navigation and content area; loaded by AdminLayout.vue.
+
+.bivomedia-admin-layout {
+    // Cancels #wpcontent's padding; wp-admin narrows it to 10px at 782px.
+    --bivomedia-admin-bar: var(--wp-admin--admin-bar--height, 32px);
+    margin-inline-start: -20px;
+    min-height: calc(100vh - var(--bivomedia-admin-bar));
+    display: flex;
+    flex-direction: column;
+    background: var(--bivomedia-admin-bg);
+
+    .bivomedia-shell-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 52px;
+        padding: 0 18px;
+        background: var(--bivomedia-shell-bg);
+        border-bottom: 1px solid var(--bivomedia-shell-border);
+        position: sticky;
+        top: var(--bivomedia-admin-bar);
+        z-index: var(--bivomedia-z-sticky);
+    }
+
+    .bivomedia-shell-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bivomedia-shell-logo-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // Indigo → sky brand gradient (the sidebar's brand-moment treatment).
+        background: var(--bivomedia-admin-brand-gradient);
+        // Drives the mark: it is filled with currentColor.
+        color: var(--bivomedia-admin-on-primary);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--bivomedia-admin-sky) 28%, transparent);
+    }
+
+    .bivomedia-shell-logo-mark svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+    }
+
+    .bivomedia-shell-logo {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+        color: var(--bivomedia-admin-text);
+    }
+
+    .bivomedia-shell-pro-tag {
+        margin-inline-start: 2px;
+    }
+
+    .bivomedia-shell-topbar-actions {
+        display: flex;
+        align-items: center;
+    }
+
+    .bivomedia-shell-icon-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--bivomedia-shell-text);
+        cursor: pointer;
+        transition: background var(--bivomedia-dur-fast) ease, color var(--bivomedia-dur-fast) ease;
+
+        .el-icon {
+            font-size: 16px;
+        }
+
+        &:hover {
+            background: var(--bivomedia-shell-item-hover);
+            color: var(--bivomedia-shell-text-active);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--bivomedia-admin-focus-ring);
+        }
+    }
+
+    .bivomedia-shell-body {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .bivomedia-shell-sidebar {
+        flex: 0 0 200px;
+        width: 200px;
+        padding: 14px 10px;
+        background: var(--bivomedia-shell-bg);
+        border-inline-end: 1px solid var(--bivomedia-shell-border);
+        position: sticky;
+        top: calc(var(--bivomedia-admin-bar) + 52px);
+        align-self: flex-start;
+        height: calc(100vh - var(--bivomedia-admin-bar) - 52px);
+        overflow-y: auto;
+    }
+
+    .bivomedia-shell-nav-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        min-height: 38px;
+        padding: 0 12px;
+        margin-bottom: 2px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--bivomedia-shell-text);
+        font-size: 13px;
+        font-weight: 600;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background var(--bivomedia-dur-fast) ease, color var(--bivomedia-dur-fast) ease;
+
+        .el-icon {
+            flex: 0 0 auto;
+            font-size: 15px;
+        }
+
+        // wp-admin rings every focused link, mouse clicks included.
+        &:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        span {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &:hover {
+            background: var(--bivomedia-shell-item-hover);
+            color: var(--bivomedia-shell-text-active);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--bivomedia-admin-focus-ring);
+        }
+
+        &.active {
+            background: var(--bivomedia-shell-item-active-bg);
+            color: var(--bivomedia-shell-text-active);
+            font-weight: 700;
+        }
+    }
+
+    .bivomedia-shell-nav-pro-pill {
+        flex: 0 0 auto;
+    }
+
+    .bivomedia-main {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 20px;
+        max-width: 1500px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 960px) {
+    .bivomedia-admin-layout {
+        .bivomedia-shell-body {
+            flex-direction: column;
+        }
+
+        .bivomedia-shell-sidebar {
+            position: static;
+            width: 100%;
+            height: auto;
+            // The shell body switches to a column here, so the desktop
+            // `flex: 0 0 200px` would become a 200px-tall nav strip. Reset it.
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 8px 10px;
+            // Horizontal bar on mobile: divider goes under it, not on the side.
+            border-inline-end: 0;
+            border-bottom: 1px solid var(--bivomedia-shell-border);
+        }
+
+        .bivomedia-shell-nav-item {
+            flex: 0 0 auto;
+            width: auto;
+            margin-bottom: 0;
+            margin-inline-end: 4px;
+            white-space: nowrap;
+        }
+    }
+}
+
+@media (max-width: 782px) {
+    .bivomedia-admin-layout {
+        margin-inline-start: -10px;
+    }
+}
+
+// The admin bar stops being fixed here and scrolls away with the page.
+@media (max-width: 600px) {
+    .bivomedia-admin-layout .bivomedia-shell-topbar {
+        top: 0;
+    }
+}

@@ -1,0 +1,89 @@
+// Media Library design tokens, @used by media-library.scss and media-modal.scss.
+
+:root {
+    --bivomedia-ml-panel: #ffffff;
+    --bivomedia-ml-panel-soft: #fbfcfe;
+    --bivomedia-ml-border: #d9e0e7;
+    --bivomedia-ml-border-soft: #e7ecf1;
+    --bivomedia-ml-text: #1f2933;
+    /* Same as the admin's muted ink. */
+    --bivomedia-ml-muted: #5f6b77;
+    --bivomedia-ml-primary: #4f46e5;
+    --bivomedia-ml-primary-strong: #3730a3;
+    --bivomedia-ml-primary-soft: #eef2ff;
+    --bivomedia-ml-danger: #d63638;
+    --bivomedia-ml-danger-strong: #b42318;
+    --bivomedia-ml-danger-soft: #fef2f2;
+    /* Text-only. Disabled text is exempt from contrast minimums. */
+    --bivomedia-ml-disabled: #9aa7b5;
+    /* Quiet but operable controls (caret, kebab): 3:1 as non-text UI. */
+    --bivomedia-ml-icon-quiet: #8492a3;
+    --bivomedia-ml-empty-icon: #cbd5e1;
+    /* 4.7:1 on white. */
+    --bivomedia-ml-success: #168453;
+    /* Text and icons on a filled primary or danger surface. */
+    --bivomedia-ml-on-primary: #ffffff;
+    /* Secondary copy on the count pills: 7.6:1 on white. */
+    --bivomedia-ml-text-soft: #4b5563;
+    --bivomedia-ml-track: #e5e7eb;
+    /* Second stop of the Pro badge gradient. Decorative only. */
+    --bivomedia-ml-accent: #38bdf8;
+    /* WordPress core's greys, for parts that sit in WP's own UI. */
+    --bivomedia-ml-wp-ink: #1d2327;
+    --bivomedia-ml-wp-ink-soft: #50575e;
+    --bivomedia-ml-wp-ink-faint: #757575;
+    --bivomedia-ml-wp-border: #c3c4c7;
+    --bivomedia-ml-wp-border-soft: #dcdcde;
+    --bivomedia-ml-wp-border-strong: #a7aaad;
+    --bivomedia-ml-wp-surface: #f0f0f1;
+    --bivomedia-ml-wp-error: #b32d2e;
+    --bivomedia-ml-warning-bg: #fff4d6;
+    --bivomedia-ml-warning-text: #8a5a00;
+    --bivomedia-ml-warning-border: #f3d58b;
+    /* Count pills on a row and the selected row; 4.5:1 for their numerals. */
+    --bivomedia-ml-count-bg: rgba(31, 41, 51, 0.1);
+    --bivomedia-ml-count-bg-active: rgba(79, 70, 229, 0.14);
+    /* Behind a modal dialog. */
+    --bivomedia-ml-scrim: rgba(15, 23, 42, 0.28);
+    --bivomedia-ml-shadow-soft: 0 4px 14px rgba(31, 41, 51, 0.05);
+    --bivomedia-ml-shadow-menu: 0 18px 45px rgba(31, 41, 51, 0.16);
+
+    /* Spacing scale. */
+    --bivomedia-ml-space-1: 4px;
+    --bivomedia-ml-space-2: 8px;
+    --bivomedia-ml-space-3: 12px;
+    --bivomedia-ml-space-4: 16px;
+    --bivomedia-ml-space-5: 24px;
+
+    /* The resize grip aligns against this. */
+    --bivomedia-ml-brandbar-h: 48px;
+
+    --bivomedia-ml-radius-sm: 6px;
+    --bivomedia-ml-radius-md: 10px;
+
+    /* One focus treatment for every control in the panel. */
+    --bivomedia-ml-focus-ring: 0 0 0 2px var(--bivomedia-ml-panel), 0 0 0 4px var(--bivomedia-ml-primary);
+
+    /* Z-index steps. */
+    --bivomedia-ml-z-sticky: 2;
+    --bivomedia-ml-z-sidebar: 99;
+    --bivomedia-ml-z-resize-handle: 100;
+    --bivomedia-ml-z-resize-grip: 101;
+    --bivomedia-ml-z-context-backdrop: 9999;
+    --bivomedia-ml-z-context-menu: 10000;
+    --bivomedia-ml-z-menu: 10002;
+    /* From here up, above the WordPress admin bar (99999). */
+    --bivomedia-ml-z-quick-switch: 99999;
+    --bivomedia-ml-z-modal: 100000;
+    --bivomedia-ml-z-drawer-scrim: 100000;
+    --bivomedia-ml-z-uploads: 100002;
+    --bivomedia-ml-z-mobile-trigger: 100005;
+    --bivomedia-ml-z-drawer: 100010;
+    --bivomedia-ml-z-toast: 200000;
+
+    /* Motion, mirroring the admin tokens. */
+    --bivomedia-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --bivomedia-dur-fast: 0.14s;
+    --bivomedia-dur-mid: 0.2s;
+    --bivomedia-dur-reveal: 0.26s;
+}

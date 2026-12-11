@@ -1,0 +1,20 @@
+// Empty tree.
+
+#bivomedia-ml-sidebar .bivomedia-ml-empty {
+    padding: var(--bivomedia-ml-space-5) var(--bivomedia-ml-space-4);
+    color: var(--bivomedia-ml-muted);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-empty .dashicons {
+    color: var(--bivomedia-ml-empty-icon);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-empty .bivomedia-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--bivomedia-ml-empty-icon);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-empty p {
+    color: var(--bivomedia-ml-muted);
+}

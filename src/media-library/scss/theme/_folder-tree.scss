@@ -1,0 +1,236 @@
+// Folder rows: selection, checkboxes, counts, toggles and the loader.
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder {
+    position: relative;
+    padding: var(--bivomedia-ml-space-1) var(--bivomedia-ml-space-3);
+    min-height: 32px;
+    gap: var(--bivomedia-ml-space-2);
+    margin: 0;
+    border: 1px solid transparent;
+    border-inline-start: none;
+    border-radius: 0;
+    color: var(--bivomedia-ml-text);
+    background: transparent;
+    font-size: 12px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+// Selection is a full soft-indigo fill with indigo text — the same language as
+// the admin nav and the Pro folder/permissions lists. No left rail: the fill
+// carries the state on its own.
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active {
+    background: var(--bivomedia-ml-primary-soft);
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--bivomedia-ml-primary);
+    font-weight: 700;
+}
+
+// The folder icon is deliberately left out here: it carries the folder's own
+// colour as an inline style, and selection must not repaint it. Only the
+// chrome around the name (caret, kebab) takes the selected ink.
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-toggle,
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-toggle .bivomedia-icon,
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-more {
+    color: var(--bivomedia-ml-primary);
+}
+
+// Library roots (All Media / Uncategorized) have no folder colour of their own,
+// so they follow the selected ink.
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-icon .dashicons {
+    color: var(--bivomedia-ml-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-icon,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-icon .dashicons,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-icon .bivomedia-icon {
+    width: 16px;
+    height: 16px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-check {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 5px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-on-primary);
+    cursor: pointer;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-check.checked {
+    border-color: var(--bivomedia-ml-primary);
+    background: var(--bivomedia-ml-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-check .bivomedia-icon {
+    width: 12px;
+    height: 12px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+// Library rows hold the actions button's place so every count lines up.
+// Static beats core's `[role="treeitem"] span[aria-hidden]`, which
+// positions it absolutely and so drops it out of the row.
+#bivomedia-ml-sidebar .bivomedia-ml-folder-more-slot {
+    position: static;
+    flex: 0 0 auto;
+    width: 20px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-id {
+    flex: 0 0 auto;
+    margin-inline-start: var(--bivomedia-ml-space-1);
+    padding: 1px 5px;
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    border-radius: 999px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-muted);
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-id {
+    border-color: color-mix(in srgb, var(--bivomedia-ml-primary) 18%, transparent);
+    background: color-mix(in srgb, var(--bivomedia-ml-panel) 70%, transparent);
+    color: var(--bivomedia-ml-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-inline-start: var(--bivomedia-ml-space-1);
+    border-radius: 999px;
+    background: var(--bivomedia-ml-warning-bg);
+    color: var(--bivomedia-ml-warning-text);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-lock .bivomedia-icon {
+    width: 11px;
+    height: 11px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-count {
+    min-width: 24px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    // Was muted (#68737f) on a 10%-dark pill — 3.05:1, under AA for 10px text.
+    // A lighter pill + darker slate ink clears 4.5:1 while staying quiet.
+    background: color-mix(in srgb, var(--bivomedia-ml-text) 6%, transparent);
+    color: var(--bivomedia-ml-text-soft);
+    line-height: 18px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-count {
+    background: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-on-primary);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--bivomedia-ml-primary) 14%, transparent);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-toggle,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-spacer {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+}
+
+// It is a real <button> now (it was a click-handled <span>), so the native
+// chrome WP admin puts on buttons has to come off.
+#bivomedia-ml-sidebar .bivomedia-ml-folder-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--bivomedia-ml-icon-quiet);
+    cursor: pointer;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-toggle:hover {
+    color: var(--bivomedia-ml-text);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-more {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bivomedia-ml-panel) 86%, transparent);
+    color: var(--bivomedia-ml-icon-quiet);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-more .bivomedia-icon,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-toggle .bivomedia-icon {
+    width: 13px;
+    height: 13px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-more:hover {
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-muted);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder:hover .bivomedia-ml-folder-count,
+#bivomedia-ml-sidebar .bivomedia-ml-folder.active .bivomedia-ml-folder-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-separator {
+    height: 1px;
+    margin: var(--bivomedia-ml-space-1) var(--bivomedia-ml-space-3);
+    background: var(--bivomedia-ml-border-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sidebar-loader {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: var(--bivomedia-ml-space-2);
+    margin: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3) 0;
+    padding: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3);
+    border: 1px solid color-mix(in srgb, var(--bivomedia-ml-primary) 16%, transparent);
+    border-radius: 9px;
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+    box-shadow: var(--bivomedia-ml-shadow-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sidebar-loader .bivomedia-icon {
+    width: 15px;
+    height: 15px;
+}

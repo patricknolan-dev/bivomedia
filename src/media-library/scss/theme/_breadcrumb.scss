@@ -1,0 +1,31 @@
+// Breadcrumb bar above the WP grid.
+
+.bivomedia-ml-breadcrumb-bar ul {
+    padding: 7px 8px;
+    border-color: var(--bivomedia-ml-border-soft);
+    border-radius: 7px;
+    box-shadow: var(--bivomedia-ml-shadow-soft);
+}
+
+.bivomedia-ml-breadcrumb-bar li,
+.bivomedia-ml-breadcrumb-last {
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+}
+
+.bivomedia-ml-breadcrumb-item::before {
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-ml-breadcrumb-home a {
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-ml-breadcrumb-home a:hover,
+.bivomedia-ml-breadcrumb-item a {
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-breadcrumb-item a:hover {
+    color: var(--bivomedia-ml-primary-strong);
+}

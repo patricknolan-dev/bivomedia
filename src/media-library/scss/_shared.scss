@@ -1,0 +1,155 @@
+// Toast and internal-drag rules shared by the sidebar app and the media
+// modal sidebar; each bundle that @uses this gets its own copy.
+@use 'tokens';
+
+/* ── Toast Notification ────────────────────────────────── */
+
+.bivomedia-ml-toast {
+    position: fixed;
+    bottom: 30px;
+    inset-inline-end: 30px;
+    width: 360px;
+    background: var(--bivomedia-ml-panel);
+    border-radius: 8px;
+    border: 1px solid var(--bivomedia-ml-border);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--bivomedia-ml-text) 16%, transparent);
+    z-index: var(--bivomedia-ml-z-toast);
+    padding: 16px 18px;
+    font-size: 13px;
+    color: var(--bivomedia-ml-wp-ink);
+}
+
+/* Type is carried by the title colour, not a left accent stripe. */
+.bivomedia-ml-toast-title {
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-toast--error .bivomedia-ml-toast-title {
+    color: var(--bivomedia-ml-danger);
+}
+
+.bivomedia-ml-toast-close {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    background: none;
+    border: none;
+    color: var(--bivomedia-ml-wp-ink-soft);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+}
+
+.bivomedia-ml-toast-close:hover {
+    opacity: 1;
+}
+
+.bivomedia-ml-toast-close .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.bivomedia-ml-toast-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bivomedia-ml-wp-ink);
+    margin-bottom: 4px;
+    padding-inline-end: 20px;
+}
+
+.bivomedia-ml-toast-message {
+    color: var(--bivomedia-ml-wp-ink-soft);
+    line-height: 1.5;
+}
+
+.bivomedia-ml-toast-actions {
+    margin-top: 10px;
+    color: var(--bivomedia-ml-wp-ink-soft);
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.bivomedia-ml-toast-undo {
+    background: var(--bivomedia-ml-primary);
+    border: none;
+    color: var(--bivomedia-ml-on-primary);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-inline-start: auto;
+    transition: background 0.15s ease;
+}
+
+.bivomedia-ml-toast-undo:hover {
+    background: var(--bivomedia-ml-primary-strong);
+}
+
+/* Hide WP's upload dropzone overlays during internal media-to-folder drags.
+   !important: WordPress shows them from its own scripts and stylesheets. */
+.bivomedia-ml-internal-drag .uploader-window,
+.bivomedia-ml-internal-drag .uploader-inline,
+.bivomedia-ml-internal-drag .uploader-editor,
+.bivomedia-ml-internal-drag .media-frame .uploader-window,
+.bivomedia-ml-internal-drag .media-frame .uploader-inline {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* ── Drag badge (the pill under the cursor) and the shared spinner ──────
+   Both bundles drag media onto folders, so these live here rather than in
+   the sidebar's own stylesheet. */
+
+.bivomedia-drag-badge {
+    position: fixed;
+    left: -9999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-on-primary);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--bivomedia-ml-primary) 34%, transparent);
+}
+
+.bivomedia-drag-badge-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid color-mix(in srgb, var(--bivomedia-ml-panel) 30%, transparent);
+    flex-shrink: 0;
+}
+
+.bivomedia-drag-badge-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
+.bivomedia-drag-badge-label {
+    line-height: 1;
+}
+
+.bivomedia-spin {
+    animation: bivomedia-spin 1s linear infinite;
+}
+
+@keyframes bivomedia-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}

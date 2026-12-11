@@ -1,0 +1,46 @@
+// Pro upgrade page; loaded by ProUpgrade.vue.
+
+.bivomedia-pro-upgrade-page {
+    // Header, panel, and footnote share one measure so the "Upgrade" CTA sits
+    // above the card it belongs to instead of drifting off to the right.
+    .bivomedia-page-header,
+    .bivomedia-pro-upgrade-note {
+        max-width: 860px;
+    }
+
+    .bivomedia-pro-upgrade-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+        background: var(--bivomedia-admin-primary-soft);
+    }
+
+    .bivomedia-pro-upgrade-foot-text {
+        margin: 0;
+        min-width: 0;
+        max-width: 62ch;
+        color: var(--bivomedia-admin-text-soft);
+        font-size: 12px;
+        line-height: 1.5;
+        text-wrap: pretty;
+    }
+
+    .bivomedia-pro-upgrade-note {
+        margin: 0;
+        color: var(--bivomedia-admin-muted);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 782px) {
+    .bivomedia-pro-upgrade-page {
+        .bivomedia-pro-upgrade-foot {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+}

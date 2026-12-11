@@ -1,0 +1,59 @@
+// Setting row — the approved BivoMedia settings pattern: bold title, plain
+// description of the consequence underneath, control anchored right, hairline
+// dividers, no per-row card chrome. Used by Settings and every Pro page.
+
+.bivomedia-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.bivomedia-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 13px 16px;
+
+    & + .bivomedia-setting-row {
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+    }
+}
+
+.bivomedia-setting-row-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.bivomedia-setting-row-title {
+    color: var(--bivomedia-admin-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.bivomedia-setting-row-desc {
+    margin-top: 3px;
+    color: var(--bivomedia-admin-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+.bivomedia-setting-row-control {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+// Controls that need the full width (multi-selects, grids of pickers) drop
+// below their description instead of being squeezed to the right.
+.bivomedia-setting-row--wide {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    .bivomedia-setting-row-text {
+        max-width: none;
+    }
+}

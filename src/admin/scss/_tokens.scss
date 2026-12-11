@@ -1,0 +1,79 @@
+// Admin design tokens.
+
+:root {
+    --bivomedia-admin-bg: #f4f6f8;
+    --bivomedia-admin-panel: #ffffff;
+    --bivomedia-admin-panel-soft: #fbfcfe;
+    --bivomedia-admin-border: #d9e0e7;
+    --bivomedia-admin-border-soft: #e7ecf1;
+    --bivomedia-admin-text: #1f2933;
+    --bivomedia-admin-muted: #5f6b77;   // 5.0:1 on the canvas gray
+    --bivomedia-admin-primary: #4f46e5;
+    --bivomedia-admin-primary-strong: #3730a3;
+    --bivomedia-admin-primary-soft: #eef2ff;
+    --bivomedia-admin-on-primary: #ffffff;  // text and icons on a filled primary/brand surface
+    --bivomedia-admin-danger: #d63638;
+    --bivomedia-admin-danger-soft: #fef2f2;
+    --bivomedia-admin-success: #168453;
+    --bivomedia-admin-success-soft: #e8f7ef;
+    --bivomedia-admin-warning: #8a5a00;
+    --bivomedia-admin-warning-soft: #fff4d6;
+    --bivomedia-admin-warning-border: #f3d58b;
+    --bivomedia-admin-empty-icon: #cbd5e1;
+    --bivomedia-admin-control-off: #838e9b;  // off-state track: 3.3:1 on white (WCAG 1.4.11)
+    --bivomedia-admin-warning-fill: #a87212;  // meter fill: 3.5:1 on its track
+    --bivomedia-admin-text-soft: #4b5563;     // secondary body copy, between ink and muted
+    --bivomedia-admin-separator: #9aa7b5;     // decorative dividers only
+    --bivomedia-admin-table-head: #f8fafc;
+    --bivomedia-admin-skeleton: #eef1f5;
+    --bivomedia-admin-skeleton-sheen: #f7f9fb;
+    --bivomedia-admin-focus-ring: rgba(79, 70, 229, 0.7);  // 3.2:1 on white and on the indigo-soft row
+    --bivomedia-admin-primary-lift: 0 6px 16px rgba(79, 70, 229, 0.24);
+    --bivomedia-admin-fill: #eef1f5;           // neutral inset fill: segmented tracks, thumbnail wells
+    --bivomedia-admin-primary-border: #d9dcfa; // edge of an indigo-soft panel
+    --bivomedia-admin-danger-border: #f0c2c2;  // edge of a danger-soft control
+    --bivomedia-admin-danger-glow: rgba(214, 54, 56, 0.16);
+    --bivomedia-admin-success-strong: #0f5c3a; // success text on the soft green (the base green is too light there)
+    --bivomedia-admin-scrim: rgba(15, 23, 42, 0.38);
+    --bivomedia-admin-shadow: 0 12px 30px rgba(31, 41, 51, 0.08);
+    --bivomedia-admin-shadow-soft: 0 4px 14px rgba(31, 41, 51, 0.05);
+
+    // Shared with the Media Library sidebar.
+    --bivomedia-admin-sky: #38bdf8;                                   // gradient partner to indigo (brand/Pro moments only)
+    --bivomedia-admin-brand-gradient: linear-gradient(135deg, #4f46e5, #38bdf8);
+    --bivomedia-admin-primary-glow: 0 5px 12px rgba(79, 70, 229, 0.16);
+
+    // App shell (top bar and sidebar).
+    --bivomedia-shell-bg: #ffffff;                  // panel white, like the ML sidebar
+    --bivomedia-shell-text: var(--bivomedia-admin-muted);    // inactive nav label (Ink Muted)
+    --bivomedia-shell-text-active: #4f46e5;         // active nav label (Signal Indigo)
+    --bivomedia-shell-item-hover: #fbfcfe;          // hover row (Surface Soft)
+    --bivomedia-shell-item-active-bg: #eef2ff;      // active row (Signal Indigo Soft)
+    --bivomedia-shell-border: #e7ecf1;              // shell dividers (Border Soft)
+
+    // Motion. Product register: 150–250ms, ease-out, state changes only.
+    --bivomedia-ease-out: cubic-bezier(0.22, 1, 0.36, 1);   // ease-out-quart
+    --bivomedia-dur-fast: 140ms;                             // hover / focus / press
+    --bivomedia-dur-mid: 200ms;                              // panels, popovers, status swaps
+    --bivomedia-dur-reveal: 560ms;                           // a measured value settling into place
+
+    // Remap Element Plus's blue primary ramp onto indigo for every control.
+    --el-color-primary: #4f46e5;
+    --el-color-primary-light-3: #7b74ec;
+    --el-color-primary-light-5: #a7a3f2;
+    --el-color-primary-light-7: #d3d1f9;
+    --el-color-primary-light-8: #e4e3fb;
+    --el-color-primary-light-9: #eef2ff;
+    --el-color-primary-dark-2: #3f38b7;
+    --el-color-success: #168453;
+    --el-color-warning: #8a5a00;
+    --el-color-danger: #d63638;
+    --el-color-error: #d63638;
+
+    // Semantic z-index scale.
+    --bivomedia-z-sticky: 20;
+    --bivomedia-z-savebar: 30;
+    --bivomedia-z-dropdown: 2000;
+    --bivomedia-z-modal: 3000;
+    --bivomedia-z-toast: 4000;
+}

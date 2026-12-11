@@ -1,0 +1,129 @@
+// Context menu, colour picker and inline edit.
+
+.bivomedia-ml-context-menu {
+    min-width: 200px;
+    padding: var(--bivomedia-ml-space-1);
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 9px;
+    background: var(--bivomedia-ml-panel);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--bivomedia-ml-text) 16%, transparent);
+}
+
+.bivomedia-ml-context-item {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    min-height: 28px;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: var(--bivomedia-ml-radius-sm);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.bivomedia-ml-context-item-pro {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+}
+
+.bivomedia-ml-context-item-pro .bivomedia-ml-pro-badge {
+    align-self: center;
+    margin-inline-start: var(--bivomedia-ml-space-2);
+}
+
+.bivomedia-ml-context-item:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+/* Inset, like the menus above: the menu's rounding would clip an outline. */
+.bivomedia-ml-context-item:focus-visible {
+    outline: none;
+    background: var(--bivomedia-ml-panel-soft);
+    box-shadow: inset 0 0 0 2px var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-context-item.danger {
+    color: var(--bivomedia-ml-danger);
+}
+
+.bivomedia-ml-context-item.danger:hover {
+    background: var(--bivomedia-ml-danger-soft);
+    color: var(--bivomedia-ml-danger-strong);
+}
+
+.bivomedia-ml-context-item .bivomedia-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-ml-context-item:hover .bivomedia-icon {
+    color: currentColor;
+}
+
+.bivomedia-ml-context-label {
+    padding: 6px 8px 4px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bivomedia-ml-context-divider {
+    margin: 4px 8px;
+    background: var(--bivomedia-ml-border-soft);
+}
+
+.bivomedia-ml-color-picker {
+    gap: 6px;
+    padding: 4px 8px 7px;
+}
+
+.bivomedia-ml-color-picker .bivomedia-ml-color-dot {
+    width: 20px;
+    height: 20px;
+}
+
+.bivomedia-ml-color-picker .bivomedia-modal-color-check {
+    width: 11px;
+    height: 11px;
+}
+
+.bivomedia-ml-inline-input,
+.bivomedia-ml-inline-select {
+    width: 100%;
+    min-height: 28px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: var(--bivomedia-ml-radius-sm);
+    font-size: 12px;
+}
+
+.bivomedia-ml-inline-action {
+    width: 26px;
+    height: 26px;
+}
+
+/* The themed context item is a 22px + 1fr grid; the wrapper is that one cell. */
+.bivomedia-ml-context-item .bivomedia-ml-inline-edit {
+    min-width: 0;
+}
+
+.bivomedia-ml-inline-action .bivomedia-icon {
+    width: 14px;
+    height: 14px;
+    color: currentColor;
+}
+
+.bivomedia-ml-inline-action svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bivomedia-ml-inline-input:focus,
+.bivomedia-ml-inline-select:focus {
+    border-color: var(--bivomedia-ml-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bivomedia-ml-primary) 14%, transparent);
+}

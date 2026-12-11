@@ -1,0 +1,105 @@
+// Smart Views (quick filters).
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filters {
+    flex: 0 0 auto;
+    margin: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3) 0;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filters-body {
+    padding-top: var(--bivomedia-ml-space-1);
+}
+
+// Smart folders are rows of the same list as the folder tree: full-bleed,
+// unboxed, with the icon, name and count in the tree's columns (spacer +
+// gap before the icon; the actions slot + gap after the count). The amber
+// lives only in Missing alt text's count pill.
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter {
+    display: flex;
+    align-items: center;
+    width: calc(100% + 2 * var(--bivomedia-ml-space-3));
+    min-height: 32px;
+    margin-inline: calc(-1 * var(--bivomedia-ml-space-3));
+    gap: var(--bivomedia-ml-space-2);
+    padding-block: var(--bivomedia-ml-space-1);
+    padding-inline-start: calc(var(--bivomedia-ml-space-3) + 14px + var(--bivomedia-ml-space-2));
+    padding-inline-end: calc(var(--bivomedia-ml-space-3) + var(--bivomedia-ml-space-2) + 20px + 1px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter .bivomedia-icon {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    color: var(--bivomedia-ml-muted);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter:hover {
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+// The view being looked at: the same soft-indigo fill as the selected folder.
+// A view's own colour tints its funnel via an inline style, so the selected
+// state reads through the fill and the label, not the icon.
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter.active {
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+    font-weight: 700;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filters-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-views-empty {
+    margin: 0;
+    padding: var(--bivomedia-ml-space-1) var(--bivomedia-ml-space-3);
+    color: var(--bivomedia-ml-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// A view's count is information, like a folder's; only the built-in
+// "needs attention" check (Missing Alt Text) carries the amber.
+// Same pill as a folder's count (see theme/_folder-tree.scss).
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter-count {
+    flex: 0 0 auto;
+    min-width: 24px;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--bivomedia-ml-text-soft);
+    background: color-mix(in srgb, var(--bivomedia-ml-text) 6%, transparent);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter.active .bivomedia-ml-quick-filter-count {
+    background: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-on-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter-count.is-attention {
+    color: var(--bivomedia-ml-warning-text);
+    background: var(--bivomedia-ml-warning-bg);
+    border-color: var(--bivomedia-ml-warning-border);
+}

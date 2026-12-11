@@ -1,0 +1,178 @@
+// History page (scoped); loaded by History.vue.
+
+// Borrows the shipped .bivomedia-setting-row hairline list rather than introducing a
+// table: two facts and one action per entry read better as rows, and the free
+// admin app has no table vocabulary of its own.
+.bivomedia-history-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bivomedia-history-row {
+    gap: 12px;
+}
+
+.bivomedia-history-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--bivomedia-admin-bg);
+    color: var(--bivomedia-admin-muted);
+
+    .el-icon {
+        font-size: 14px;
+    }
+}
+
+// Destructive operations are the ones worth spotting while scanning; the tint
+// is the only colour in the row.
+.bivomedia-history-icon--danger {
+    background: var(--bivomedia-admin-danger-soft);
+    color: var(--bivomedia-admin-danger);
+}
+
+// The file names are what the eye is looking for, so they keep the
+// description's readable size; who and when drop to a quieter line below.
+.bivomedia-history-names {
+    margin-top: 2px;
+}
+
+.bivomedia-history-meta {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--bivomedia-admin-muted);
+}
+
+.bivomedia-history-state {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bivomedia-admin-muted);
+    white-space: nowrap;
+}
+
+.bivomedia-history-state--undone {
+    color: var(--bivomedia-admin-success);
+}
+
+.bivomedia-history-undo-icon {
+    margin-inline-end: 4px;
+}
+
+.bivomedia-history-alert {
+    margin-bottom: 16px;
+}
+
+// ── Empty state ──
+
+.bivomedia-history-empty {
+    padding: 44px 24px;
+    text-align: center;
+}
+
+.bivomedia-history-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: var(--bivomedia-admin-primary-soft);
+    color: var(--bivomedia-admin-primary);
+
+    .el-icon {
+        font-size: 19px;
+    }
+}
+
+.bivomedia-history-empty-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--bivomedia-admin-text);
+}
+
+.bivomedia-history-empty-text {
+    margin: 5px auto 0;
+    max-width: 46ch;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--bivomedia-admin-muted);
+    text-wrap: pretty;
+}
+
+// ── Loading ──
+
+.bivomedia-history-skeleton-chip,
+.bivomedia-history-skeleton-line {
+    background: var(--bivomedia-admin-border-soft);
+    border-radius: 6px;
+    animation: bivomedia-history-pulse 1.4s var(--bivomedia-ease-out, ease-out) infinite;
+}
+
+.bivomedia-history-skeleton-line {
+    height: 11px;
+    border-radius: 4px;
+}
+
+.bivomedia-history-skeleton-line--sub {
+    height: 9px;
+    margin-top: 7px;
+    opacity: 0.7;
+}
+
+@keyframes bivomedia-history-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-history-skeleton-chip,
+    .bivomedia-history-skeleton-line {
+        animation: none;
+    }
+}
+
+// ── Pagination ──
+
+.bivomedia-history-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.bivomedia-history-pager-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bivomedia-admin-muted);
+}
+
+@media (max-width: 782px) {
+    .bivomedia-history-row {
+        flex-wrap: wrap;
+    }
+
+    .bivomedia-history-row .bivomedia-setting-row-control {
+        width: 100%;
+        padding-inline-start: 40px;
+    }
+}
+
+// The undo confirmation's list of newer operations; the dialog renders
+// outside this component, so its rules are global.
+:global(.bivomedia-history-conflicts ul) {
+    margin: 8px 0;
+    padding-inline-start: 20px;
+    list-style: disc;
+}
+
+:global(.bivomedia-history-conflicts p) {
+    margin: 0;
+}

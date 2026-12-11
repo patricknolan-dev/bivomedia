@@ -1,0 +1,260 @@
+// The settings-page frame: section headings, the sticky save bar, and its
+// status line. Settings, AI Configuration and Pro's Permissions all use it,
+// so it is a shared partial rather than in pages/.
+.bivomedia-settings-page {
+    .bivomedia-settings-header {
+        margin-bottom: 16px;
+    }
+
+    .bivomedia-reset-button {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .bivomedia-settings-load-error {
+        max-width: 860px;
+        margin-bottom: 16px;
+
+        &__reason {
+            margin: 6px 0 0;
+        }
+
+        .el-button {
+            margin-top: 8px;
+        }
+    }
+
+    .bivomedia-settings-card {
+        max-width: 860px;
+        // overflow must stay visible or the sticky save bar can't pin (an
+        // `overflow: hidden` ancestor disables descendant `position: sticky`).
+        overflow: visible;
+
+        .el-card__body {
+            padding: 0;
+            overflow: visible;
+        }
+    }
+
+    .bivomedia-settings-section {
+        padding: 18px 0;
+
+        & + .bivomedia-settings-section {
+            border-top: 1px solid var(--bivomedia-admin-border-soft);
+        }
+    }
+
+    // Section header: an indigo-soft icon chip carries the brand cue; the title
+    // itself stays ink. Accent on a non-interactive heading reads as a link and
+    // spends the accent budget that primary actions and selection need.
+    .bivomedia-settings-section-heading {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 0 16px 12px;
+    }
+
+    .bivomedia-settings-section-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: var(--bivomedia-admin-primary-soft);
+        color: var(--bivomedia-admin-primary);
+
+        .el-icon {
+            font-size: 15px;
+        }
+    }
+
+    .bivomedia-settings-section-heading-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        padding-top: 2px;
+
+        .bivomedia-settings-section-title {
+            margin: 0;
+            color: var(--bivomedia-admin-text);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+
+        small {
+            color: var(--bivomedia-admin-muted);
+            font-size: 12px;
+            line-height: 1.4;
+            max-width: 62ch;
+        }
+    }
+
+    .bivomedia-folder-types-select {
+        width: 100%;
+    }
+
+    .bivomedia-default-folders-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px 20px;
+    }
+
+    .bivomedia-default-folder-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+
+        label {
+            color: var(--bivomedia-admin-text);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .el-select {
+            width: 100%;
+        }
+    }
+
+    .el-radio-button__inner {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .el-input-number {
+        width: 142px;
+    }
+
+    .bivomedia-settings-select {
+        width: 168px;
+    }
+
+    // Sticky action bar: Reset (left) · status · Save (right). Stays pinned to
+    // the bottom of the viewport while the form scrolls, so Save is always
+    // reachable and the unsaved-changes state is always visible.
+    .bivomedia-settings-savebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+        background: var(--bivomedia-admin-panel);
+        position: sticky;
+        bottom: 0;
+        z-index: var(--bivomedia-z-savebar);
+        border-bottom-left-radius: 7px;
+        border-bottom-right-radius: 7px;
+        box-shadow: 0 -6px 16px color-mix(in srgb, var(--bivomedia-admin-text) 6%, transparent);
+    }
+
+    .bivomedia-settings-savebar .bivomedia-reset-button {
+        flex: 0 0 auto;
+    }
+
+    .bivomedia-settings-savebar-status {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 12px;
+    }
+
+    .bivomedia-save-dirty {
+        color: var(--bivomedia-admin-muted);
+        font-weight: 600;
+    }
+
+    .bivomedia-save-confirm,
+    .bivomedia-save-error {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 650;
+    }
+
+    .bivomedia-save-confirm {
+        color: var(--bivomedia-admin-success);
+    }
+
+    .bivomedia-save-error {
+        color: var(--bivomedia-admin-danger);
+    }
+
+    .bivomedia-save-status-icon {
+        flex: 0 0 auto;
+        font-size: 14px;
+    }
+
+    .bivomedia-save-fade-enter-active,
+    .bivomedia-save-fade-leave-active {
+        transition: opacity var(--bivomedia-dur-mid) var(--bivomedia-ease-out),
+                    transform var(--bivomedia-dur-mid) var(--bivomedia-ease-out);
+    }
+
+    .bivomedia-save-fade-enter-from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    .bivomedia-save-fade-leave-to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-settings-page {
+        .bivomedia-save-fade-enter-active,
+        .bivomedia-save-fade-leave-active {
+            transition: opacity 0.01ms linear;
+        }
+
+        .bivomedia-save-fade-enter-from,
+        .bivomedia-save-fade-leave-to {
+            transform: none;
+        }
+    }
+}
+
+@media (max-width: 782px) {
+    .bivomedia-settings-page {
+        // Row stacking lives in _responsive.scss.
+        // Status takes its own line; Reset and Save share the row below it.
+        .bivomedia-settings-savebar {
+            flex-wrap: wrap;
+            row-gap: 10px;
+
+            .bivomedia-settings-savebar-status {
+                order: -1;
+                flex: 1 1 100%;
+            }
+        }
+
+        // Touch targets: 44px minimum. Desktop keeps the denser wp-admin
+        // sizing; only the mobile breakpoint (real touch devices) needs this.
+        .el-radio-button__inner {
+            min-height: 44px;
+            padding: 0 16px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .el-input-number {
+            .el-input-number__decrease,
+            .el-input-number__increase {
+                width: 44px;
+            }
+
+            .el-input__inner {
+                min-height: 44px;
+            }
+        }
+
+        .bivomedia-settings-select .el-select__wrapper {
+            min-height: 44px;
+        }
+    }
+}

@@ -1,0 +1,26 @@
+// RTL: layout mirrors through logical properties. Arrow glyphs are flipped on
+// the svg, so a transform the icon itself carries (a hover nudge) still applies.
+[dir="rtl"] .bivomedia-icon-mirror-rtl svg {
+    transform: scaleX(-1);
+}
+
+// Element Plus's own CSS is made logical at build time (vite.config.js). These
+// are what that cannot reach. el-tree indents with an inline padding-left per
+// level, so in RTL the indent moves onto each children list instead (18px is
+// its default `indent`), and its caret points toward the inline end.
+// Scoped to the app, so another plugin's el-tree on the page is untouched.
+[dir="rtl"] #bivomedia_app .el-tree-node__content {
+    padding-left: 0 !important;
+}
+
+[dir="rtl"] #bivomedia_app .el-tree-node__children {
+    padding-inline-start: 18px;
+}
+
+[dir="rtl"] #bivomedia_app .el-tree-node__expand-icon {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] #bivomedia_app .el-tree-node__expand-icon.expanded {
+    transform: scaleX(-1) rotate(90deg);
+}

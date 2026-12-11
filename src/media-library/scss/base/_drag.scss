@@ -1,0 +1,51 @@
+// Drag Indicator
+
+.attachment.bivomedia-dragging {
+    opacity: 0.4;
+}
+
+// ── List View Drag Handle ───────────────────────────────────────────────────
+
+// !important here and below: WordPress's list-table column rules
+// (widths, padding, the stacked mobile layout) are more specific.
+.bivomedia-drag-handle-th,
+.bivomedia-drag-handle {
+    width: 28px !important;
+    min-width: 28px;
+    max-width: 28px;
+    padding: 0 !important;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.bivomedia-drag-handle {
+    cursor: grab;
+}
+
+.bivomedia-drag-handle:active {
+    cursor: grabbing;
+}
+
+.bivomedia-drag-handle .dashicons,
+.bivomedia-drag-handle-th .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+    color: var(--bivomedia-ml-wp-border);
+    transition: color 0.15s ease;
+}
+
+.bivomedia-drag-handle:hover .dashicons {
+    color: var(--bivomedia-ml-primary);
+}
+
+/* Touch layouts cannot drag rows; WP stacks the columns there anyway. */
+@media (max-width: 782px) {
+    .bivomedia-drag-handle-th,
+    .bivomedia-drag-handle {
+        display: none !important;
+    }
+}

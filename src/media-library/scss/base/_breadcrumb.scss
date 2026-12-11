@@ -1,0 +1,73 @@
+// Breadcrumb Bar (injected above WP grid)
+
+.bivomedia-ml-breadcrumb-bar {
+    margin: 0;
+    padding: 0;
+}
+
+.bivomedia-ml-breadcrumb-bar ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    list-style: none;
+    margin: 0;
+    background: var(--bivomedia-ml-panel);
+    border: 1px solid var(--bivomedia-ml-wp-border);
+}
+
+.bivomedia-ml-breadcrumb-bar li {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+/* Separator "/" before each item except home */
+.bivomedia-ml-breadcrumb-item::before {
+    content: '/';
+    padding: 0 4px;
+    font-size: 14px;
+}
+
+/* Home icon */
+.bivomedia-ml-breadcrumb-home {
+    padding: 0 6px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.bivomedia-ml-breadcrumb-home a {
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.bivomedia-ml-breadcrumb-home .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Clickable breadcrumb links */
+.bivomedia-ml-breadcrumb-item a {
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0 6px;
+    line-height: 1;
+}
+
+.bivomedia-ml-breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+/* Last item (current folder) — not clickable */
+.bivomedia-ml-breadcrumb-last {
+    pointer-events: none;
+    font-weight: 500;
+}
+
+.bivomedia-ml-breadcrumb-last span {
+    padding: 0 6px;
+    line-height: 1;
+}

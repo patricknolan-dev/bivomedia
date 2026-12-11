@@ -1,0 +1,114 @@
+// Teleported action and sort menus (#bivomedia-ml-menus).
+
+// The teleported menu layer. It spans nothing on its own — each menu inside is
+// position:fixed and anchored off its trigger.
+#bivomedia-ml-menus {
+    position: relative;
+    z-index: var(--bivomedia-ml-z-menu);
+}
+
+// Fixed, not absolute: both triggers sit inside the panel, and the panel is an
+// overflow container — an absolutely positioned menu was clipped by it (and by
+// the sticky Folders bar). mixins/sidebar/layout.js anchors these off the trigger's rect.
+#bivomedia-ml-menus .bivomedia-ml-action-menu,
+#bivomedia-ml-menus .bivomedia-ml-sort-menu {
+    position: fixed;
+    z-index: var(--bivomedia-ml-z-menu);
+    min-width: 200px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding: var(--bivomedia-ml-space-1) 0;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: var(--bivomedia-ml-radius-md);
+    background: var(--bivomedia-ml-panel);
+    box-shadow: var(--bivomedia-ml-shadow-menu);
+}
+
+#bivomedia-ml-menus .bivomedia-ml-action-item,
+#bivomedia-ml-menus .bivomedia-ml-sort-item {
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    grid-template-columns: 24px 1fr 20px;
+    align-items: center;
+    width: 100%;
+    min-height: 34px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--bivomedia-ml-text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: start;
+}
+
+#bivomedia-ml-menus .bivomedia-ml-action-item:hover,
+#bivomedia-ml-menus .bivomedia-ml-sort-item:hover {
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+// The layer sits outside #bivomedia-ml-sidebar, so it doesn't inherit that
+// scope's .bivomedia-icon base rule — it carries its own.
+#bivomedia-ml-menus .bivomedia-ml-action-item .dashicons,
+#bivomedia-ml-menus .bivomedia-ml-sort-item .dashicons,
+#bivomedia-ml-menus .bivomedia-ml-action-item .bivomedia-icon,
+#bivomedia-ml-menus .bivomedia-ml-sort-item .bivomedia-icon {
+    display: block;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    color: var(--bivomedia-ml-muted);
+}
+
+#bivomedia-ml-menus .bivomedia-ml-sort-item.active {
+    background: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-on-primary);
+}
+
+#bivomedia-ml-menus .bivomedia-ml-sort-check {
+    justify-self: end;
+    visibility: hidden;
+}
+
+#bivomedia-ml-menus .bivomedia-ml-sort-item:disabled,
+#bivomedia-ml-menus .bivomedia-ml-sort-item.disabled {
+    color: var(--bivomedia-ml-disabled);
+    cursor: not-allowed;
+}
+
+#bivomedia-ml-menus .bivomedia-ml-sort-item:disabled:hover,
+#bivomedia-ml-menus .bivomedia-ml-sort-item.disabled:hover {
+    background: transparent;
+}
+
+#bivomedia-ml-menus .bivomedia-ml-sort-item.active .bivomedia-ml-sort-check {
+    visibility: visible;
+    color: var(--bivomedia-ml-on-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-pro-badge,
+#bivomedia-ml-menus .bivomedia-ml-pro-badge,
+.bivomedia-ml-context-menu .bivomedia-ml-pro-badge {
+    justify-self: end;
+    margin-inline-start: 10px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--bivomedia-ml-warning-bg);
+    color: var(--bivomedia-ml-warning-text);
+    border: 1px solid var(--bivomedia-ml-warning-border);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    // The text says "Pro", so screen readers don't spell out P-R-O.
+    text-transform: uppercase;
+}
+
+#bivomedia-ml-menus .bivomedia-ml-action-divider {
+    height: 1px;
+    margin: 5px 14px;
+    background: var(--bivomedia-ml-border-soft);
+}

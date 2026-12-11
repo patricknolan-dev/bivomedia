@@ -1,0 +1,46 @@
+// Sorting Toolbar
+
+.bivomedia-ml-sort-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bivomedia-ml-space-1);
+    margin-inline-start: var(--bivomedia-ml-space-2);
+}
+
+.bivomedia-ml-sort-label {
+    font-size: 12px;
+    color: var(--bivomedia-ml-wp-ink-soft);
+}
+
+.bivomedia-ml-sort-select {
+    border: 1px solid var(--bivomedia-ml-wp-border);
+    border-radius: 3px;
+    padding: 2px 4px;
+    font-size: 12px;
+    background: var(--bivomedia-ml-panel);
+}
+
+.bivomedia-ml-sort-dir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--bivomedia-ml-wp-border);
+    border-radius: 3px;
+    background: var(--bivomedia-ml-panel);
+    cursor: pointer;
+    color: var(--bivomedia-ml-wp-ink-soft);
+    padding: 0;
+}
+
+.bivomedia-ml-sort-dir:hover {
+    background: var(--bivomedia-ml-wp-surface);
+    color: var(--bivomedia-ml-wp-ink);
+}
+
+.bivomedia-ml-sort-dir .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}

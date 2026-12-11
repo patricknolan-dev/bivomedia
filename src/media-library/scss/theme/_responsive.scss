@@ -1,0 +1,28 @@
+// Narrow admin widths.
+
+@media (max-width: 782px) {
+    #bivomedia-ml-sidebar .bivomedia-ml-topbar {
+        gap: 5px;
+        padding: 6px 8px;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-brandbar {
+        min-height: 48px;
+        padding: 8px 10px;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-brand {
+        font-size: 15px;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-folder {
+        min-height: 32px;
+        padding-top: 5px;
+        padding-inline-end: 9px;
+        padding-bottom: 5px;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-folder-name {
+        font-size: 12px;
+    }
+}

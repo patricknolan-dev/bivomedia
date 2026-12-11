@@ -1,0 +1,120 @@
+// Sidebar shell, resize handle and brand bar.
+
+#bivomedia-ml-sidebar {
+    background: var(--bivomedia-ml-panel);
+    border-inline-end: 1px solid var(--bivomedia-ml-border);
+    box-shadow: 8px 0 22px color-mix(in srgb, var(--bivomedia-ml-text) 5%, transparent);
+}
+
+#bivomedia-ml-sidebar,
+#bivomedia-ml-sidebar * {
+    box-sizing: border-box;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sidebar-inner {
+    background: var(--bivomedia-ml-panel);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-resize-handle::before {
+    background: var(--bivomedia-ml-border);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-resize-handle:hover::before,
+#bivomedia-ml-sidebar .bivomedia-ml-resize-handle:focus-visible::before,
+.bivomedia-ml-resizing #bivomedia-ml-sidebar .bivomedia-ml-resize-handle::before {
+    background: var(--bivomedia-ml-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-resize-grip {
+    border-color: var(--bivomedia-ml-border);
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-muted);
+    box-shadow: var(--bivomedia-ml-shadow-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-resize-grip:hover,
+#bivomedia-ml-sidebar .bivomedia-ml-resize-grip:focus-visible {
+    border-color: var(--bivomedia-ml-primary);
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-resize-handle.collapsed:hover::before,
+#bivomedia-ml-sidebar .bivomedia-ml-resize-handle.collapsed:focus-visible::before {
+    background: var(--bivomedia-ml-border);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-brandbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: var(--bivomedia-ml-space-2);
+    min-height: var(--bivomedia-ml-brandbar-h);
+    padding: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3);
+    border-bottom: 1px solid var(--bivomedia-ml-border-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+    color: var(--bivomedia-ml-text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-brand span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-brand-icon {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: transparent;
+    color: var(--bivomedia-ml-muted);
+}
+
+// Only the mobile drawer's mark is a button (it closes the drawer).
+#bivomedia-ml-sidebar button.bivomedia-ml-brand-icon {
+    cursor: pointer;
+}
+
+#bivomedia-ml-sidebar button.bivomedia-ml-brand-icon:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-text);
+}
+
+#bivomedia-ml-sidebar .bivomedia-icon {
+    display: block;
+    flex: 0 0 auto;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-brand-icon .bivomedia-icon {
+    width: 17px;
+    height: 17px;
+    line-height: 1;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-brand-actions {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+    gap: var(--bivomedia-ml-space-1);
+}

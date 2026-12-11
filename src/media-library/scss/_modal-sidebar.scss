@@ -1,0 +1,255 @@
+// The folder sidebar media-modal.js injects into WordPress's media modal.
+
+/* ── Media Modal Sidebar ──────────────────────────────── */
+
+// !important throughout: WordPress positions .attachments-browser absolutely
+// inside .media-frame-content; the sidebar needs a flex row instead.
+.media-frame-content.bivomedia-modal-has-sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow: hidden !important;
+}
+
+.media-frame-content.bivomedia-modal-has-sidebar > .attachments-browser {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+.bivomedia-modal-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 224px;
+    min-width: 224px;
+    flex-shrink: 0;
+    background: var(--bivomedia-ml-panel);
+    border-inline-end: 1px solid var(--bivomedia-ml-border);
+    color: var(--bivomedia-ml-text);
+    overflow: hidden;
+    font-size: 13px;
+}
+
+// The list scrolls; the move bar under it stays put.
+.bivomedia-modal-folder-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bivomedia-ml-border) transparent;
+}
+
+.bivomedia-modal-folder-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.bivomedia-modal-folder-list::-webkit-scrollbar-thumb {
+    background: var(--bivomedia-ml-border);
+    border-radius: 3px;
+}
+
+.bivomedia-modal-folder-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+}
+
+.bivomedia-modal-folder-item:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+/* Soft-indigo fill + ink, matching the sidebar tree — no rail, no solid block. */
+.bivomedia-modal-folder-item.active {
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+    font-weight: 700;
+}
+
+/* The ring is inset, as on the sidebar tree, so the row's fill stays readable. */
+.bivomedia-modal-folder-item:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--bivomedia-ml-primary);
+}
+
+// The lock icon carries the state; the text keeps full contrast.
+.bivomedia-modal-folder-item.is-locked {
+    color: var(--bivomedia-ml-muted);
+    cursor: not-allowed;
+}
+
+.bivomedia-modal-folder-item.drag-over {
+    background: var(--bivomedia-ml-primary-soft);
+    box-shadow: inset 0 0 0 1px var(--bivomedia-ml-primary);
+}
+
+/* Move in flight: the row spins where its count sits. */
+.bivomedia-modal-folder-item.is-dropping {
+    background: var(--bivomedia-ml-primary-soft);
+    box-shadow: inset 0 0 0 1px var(--bivomedia-ml-primary);
+    cursor: progress;
+}
+
+.bivomedia-modal-folder-item.is-dropping .bivomedia-modal-folder-count {
+    display: none;
+}
+
+.bivomedia-modal-folder-item.is-dropping::after {
+    content: '';
+    width: 13px;
+    height: 13px;
+    margin-inline-start: auto;
+    border: 2px solid var(--bivomedia-ml-primary);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: bivomedia-spin 1s linear infinite;
+    flex-shrink: 0;
+}
+
+.bivomedia-modal-folder-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.bivomedia-modal-folder-count {
+    flex-shrink: 0;
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--bivomedia-ml-count-bg);
+    color: var(--bivomedia-ml-muted);
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 18px;
+    text-align: center;
+}
+
+.bivomedia-modal-folder-item.active .bivomedia-modal-folder-count {
+    background: var(--bivomedia-ml-count-bg-active);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-modal-separator {
+    height: 1px;
+    margin: 4px 12px;
+    background: var(--bivomedia-ml-border-soft);
+}
+
+/* ── Move without dragging ─────────────────────────────── */
+
+.bivomedia-modal-move {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bivomedia-ml-space-1);
+    flex: 0 0 auto;
+    padding: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3);
+    border-top: 1px solid var(--bivomedia-ml-border-soft);
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+.bivomedia-modal-move[hidden] {
+    display: none;
+}
+
+.bivomedia-modal-move-label {
+    color: var(--bivomedia-ml-muted);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.bivomedia-modal-move-select {
+    width: 100%;
+    max-width: none;
+    min-height: 32px;
+    font-size: 12px;
+}
+
+/* ── Phones: a sideways strip above the grid ───────────── */
+
+// Keep the width in step with STRIP_QUERY in media-modal.js.
+@media (max-width: 640px) {
+    .media-frame-content.bivomedia-modal-has-sidebar {
+        flex-direction: column !important;
+    }
+
+    .media-frame-content.bivomedia-modal-has-sidebar > .attachments-browser {
+        min-height: 0 !important;
+    }
+
+    .bivomedia-modal-sidebar {
+        width: auto;
+        min-width: 0;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--bivomedia-ml-border);
+    }
+
+    .bivomedia-modal-folder-list {
+        display: flex;
+        gap: var(--bivomedia-ml-space-1);
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: var(--bivomedia-ml-space-2);
+        overscroll-behavior-x: contain;
+    }
+
+    // Depth indent means nothing in a row of chips. !important beats the
+    // inline padding-inline-start media-modal.js sets per depth.
+    .bivomedia-modal-folder-item {
+        flex: 0 0 auto;
+        max-width: 180px;
+        min-height: 44px;
+        padding-inline: var(--bivomedia-ml-space-3) !important;
+        border: 1px solid var(--bivomedia-ml-border-soft);
+        border-radius: 999px;
+    }
+
+    .bivomedia-modal-separator {
+        flex: 0 0 1px;
+        width: 1px;
+        height: auto;
+        margin: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-1);
+    }
+
+    .bivomedia-modal-move {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--bivomedia-ml-space-2);
+    }
+
+    .bivomedia-modal-move-label {
+        flex: 0 0 auto;
+    }
+
+    .bivomedia-modal-move-select {
+        min-height: 44px;
+    }
+}
+
+// Touch: 44px rows, matching the Media Library sidebar.
+@media (pointer: coarse) {
+    .bivomedia-modal-folder-item {
+        min-height: 44px;
+    }
+
+    .bivomedia-modal-move-select {
+        min-height: 44px;
+    }
+}

@@ -1,0 +1,94 @@
+// Tags Section
+
+.bivomedia-ml-tags-section {
+    flex: 0 0 auto;
+    margin: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3) 0;
+}
+
+/* The small action beside a section header (manage tags, manage views). */
+.bivomedia-ml-group-action {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: transparent;
+    cursor: pointer;
+    color: var(--bivomedia-ml-muted);
+    transition: background 0.15s ease, color 0.15s ease;
+
+    .bivomedia-icon {
+        width: 13px;
+        height: 13px;
+    }
+}
+
+.bivomedia-ml-group-action:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-tags-body {
+    padding-top: var(--bivomedia-ml-space-1);
+}
+
+.bivomedia-ml-tags-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bivomedia-ml-tag-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 999px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 11px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.bivomedia-ml-tag-chip:hover {
+    border-color: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-tag-chip.active {
+    border-color: var(--bivomedia-ml-primary);
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-tag-chip-count {
+    color: var(--bivomedia-ml-muted);
+    font-weight: 700;
+}
+
+.bivomedia-ml-tag-chip.active .bivomedia-ml-tag-chip-count {
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-tags-empty {
+    margin: 0;
+    padding: 4px 2px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-ml-bulk-tag-btn,
+    .bivomedia-ml-group-action,
+    .bivomedia-ml-tag-chip {
+        transition: none;
+    }
+}

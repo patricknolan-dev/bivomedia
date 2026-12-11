@@ -1,0 +1,515 @@
+// Modals: frame, fields, buttons, and the upgrade, share and details dialogs.
+
+.bivomedia-modal-overlay {
+    background: var(--bivomedia-ml-scrim);
+    backdrop-filter: blur(2px);
+    animation: bivomedia-modal-overlay-in var(--bivomedia-dur-mid, 0.2s) var(--bivomedia-ease-out, ease);
+}
+
+.bivomedia-modal {
+    width: 490px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    border-radius: var(--bivomedia-ml-radius-md);
+    box-shadow: 0 16px 44px color-mix(in srgb, var(--bivomedia-ml-text) 18%, transparent);
+    transform-origin: center;
+    animation: bivomedia-modal-pop-in var(--bivomedia-dur-reveal, 0.26s) var(--bivomedia-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Focus lands on the dialog box itself when it opens (so its title is read);
+   the box needs no ring of its own — the controls inside keep theirs. */
+.bivomedia-modal:focus {
+    outline: none;
+}
+
+@keyframes bivomedia-modal-overlay-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes bivomedia-modal-pop-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bivomedia-modal-title-icon {
+    transition: color var(--bivomedia-dur-fast, 0.14s) var(--bivomedia-ease-out, ease), background var(--bivomedia-dur-fast, 0.14s) var(--bivomedia-ease-out, ease);
+}
+
+.bivomedia-modal-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--bivomedia-ml-border-soft);
+}
+
+.bivomedia-modal-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+}
+
+.bivomedia-modal-title-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-modal-title-icon .bivomedia-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.bivomedia-modal-header h3 {
+    color: var(--bivomedia-ml-text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.bivomedia-modal-close {
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-modal-close:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-text);
+}
+
+.bivomedia-modal-close .bivomedia-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.bivomedia-modal-body {
+    padding: 14px;
+}
+
+.bivomedia-modal-field {
+    margin-bottom: 13px;
+}
+
+.bivomedia-modal-field label {
+    margin-bottom: 5px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bivomedia-modal-field input,
+.bivomedia-modal-field select {
+    min-height: 36px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 7px;
+    padding: 0 10px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 13px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.bivomedia-modal-field input:focus,
+.bivomedia-modal-field select:focus {
+    border-color: var(--bivomedia-ml-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bivomedia-ml-primary) 14%, transparent);
+}
+
+.bivomedia-modal-colors {
+    gap: 7px;
+    padding-top: 1px;
+}
+
+.bivomedia-modal-color-dot,
+.bivomedia-ml-color-dot {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid var(--bivomedia-ml-panel);
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--bivomedia-ml-text) 12%, transparent);
+    cursor: pointer;
+    transition: transform var(--bivomedia-dur-fast, 0.12s) var(--bivomedia-ease-out, ease), box-shadow var(--bivomedia-dur-fast, 0.12s) var(--bivomedia-ease-out, ease);
+}
+
+.bivomedia-modal-color-dot:hover,
+.bivomedia-ml-color-dot:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--bivomedia-ml-text) 18%, transparent), 0 4px 10px color-mix(in srgb, var(--bivomedia-ml-text) 10%, transparent);
+}
+
+.bivomedia-modal-color-dot:focus-visible,
+.bivomedia-ml-color-dot:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bivomedia-ml-panel), 0 0 0 4px var(--bivomedia-ml-primary);
+}
+
+.bivomedia-modal-color-dot.selected,
+.bivomedia-ml-color-dot.selected {
+    border-color: var(--bivomedia-ml-panel);
+    box-shadow: 0 0 0 2px var(--bivomedia-ml-primary), 0 5px 12px color-mix(in srgb, var(--bivomedia-ml-primary) 16%, transparent);
+}
+
+.bivomedia-modal-color-check {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+    animation: bivomedia-color-check-in var(--bivomedia-dur-fast, 0.14s) var(--bivomedia-ease-out, ease);
+}
+
+@keyframes bivomedia-color-check-in {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Custom chevron on the native select — hides the OS arrow, matches the tree caret. */
+.bivomedia-modal-select-wrap {
+    position: relative;
+}
+
+// Beats `.wp-core-ui select`: its 25rem max-width strands the caret outside a wide
+// modal, and its :disabled arrow image tiles once our shorthand resets the repeat.
+.bivomedia-modal .bivomedia-modal-select-wrap select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    max-width: none;
+    padding-inline-end: 32px;
+    background-image: none;
+    cursor: pointer;
+}
+
+.bivomedia-modal .bivomedia-modal-select-wrap select:disabled {
+    background-image: none;
+    cursor: default;
+}
+
+.bivomedia-modal-select-caret {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 11px;
+    width: 14px;
+    height: 14px;
+    transform: translateY(-50%) rotate(90deg);
+    color: var(--bivomedia-ml-muted);
+    pointer-events: none;
+}
+
+.bivomedia-modal-error {
+    padding: 8px 10px;
+    border: 1px solid rgba(220, 38, 38, 0.16);
+    border-radius: 7px;
+    background: var(--bivomedia-ml-danger-soft);
+    color: var(--bivomedia-ml-danger-strong);
+    font-size: 12px;
+}
+
+.bivomedia-modal-footer {
+    gap: var(--bivomedia-ml-space-2);
+    padding: 12px 14px;
+    border-top: 1px solid var(--bivomedia-ml-border-soft);
+}
+
+.bivomedia-modal-btn {
+    min-height: 32px;
+    gap: 6px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.bivomedia-modal-btn .bivomedia-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.bivomedia-modal-btn.primary {
+    background: var(--bivomedia-ml-primary);
+    border-color: var(--bivomedia-ml-primary);
+    box-shadow: 0 5px 12px color-mix(in srgb, var(--bivomedia-ml-primary) 16%, transparent);
+}
+
+.bivomedia-modal-btn.primary:hover {
+    background: var(--bivomedia-ml-primary-strong);
+    border-color: var(--bivomedia-ml-primary-strong);
+}
+
+.bivomedia-modal-btn.primary:disabled {
+    background: var(--bivomedia-ml-disabled);
+    border-color: var(--bivomedia-ml-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.bivomedia-modal-btn.secondary {
+    color: var(--bivomedia-ml-muted);
+    border-color: var(--bivomedia-ml-border);
+}
+
+.bivomedia-modal-btn.secondary:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-text);
+}
+
+.bivomedia-modal-btn.secondary:disabled,
+.bivomedia-modal-btn.secondary:disabled:hover {
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bivomedia-pro-upgrade-modal {
+    overflow: hidden;
+}
+
+.bivomedia-pro-upgrade-modal::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bivomedia-ml-primary), var(--bivomedia-ml-accent));
+}
+
+.bivomedia-pro-upgrade-modal-icon {
+    background: linear-gradient(135deg, var(--bivomedia-ml-primary), var(--bivomedia-ml-accent));
+    color: var(--bivomedia-ml-on-primary);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--bivomedia-ml-primary) 22%, transparent);
+}
+
+.bivomedia-pro-upgrade-kicker {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.bivomedia-pro-upgrade-lede {
+    margin: 11px 0 14px;
+    color: var(--bivomedia-ml-text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bivomedia-pro-upgrade-benefits {
+    display: grid;
+    gap: var(--bivomedia-ml-space-2);
+    padding: 10px;
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    border-radius: 9px;
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+.bivomedia-pro-upgrade-benefit {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.bivomedia-pro-upgrade-benefit .bivomedia-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-pro-upgrade-modal .bivomedia-modal-footer .primary {
+    text-decoration: none;
+}
+
+.bivomedia-share-modal-copy,
+.bivomedia-password-modal-copy {
+    margin: 0 0 14px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.bivomedia-share-modal-state,
+.bivomedia-share-empty {
+    display: grid;
+    gap: 6px;
+    padding: 14px;
+    border: 1px dashed var(--bivomedia-ml-border);
+    border-radius: 9px;
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.bivomedia-share-modal-state {
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: center;
+    justify-content: center;
+    text-align: start;
+}
+
+.bivomedia-share-modal-state .bivomedia-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.bivomedia-share-empty strong {
+    color: var(--bivomedia-ml-text);
+    font-size: 13px;
+}
+
+.bivomedia-share-link-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--bivomedia-ml-space-2);
+}
+
+.bivomedia-share-note {
+    margin: 8px 0 0;
+    color: var(--bivomedia-ml-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.bivomedia-share-expiry {
+    margin: 14px 0 0;
+}
+
+.bivomedia-share-link-box input {
+    width: 100%;
+    min-height: 34px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 7px;
+    padding: 0 10px;
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+}
+
+.bivomedia-folder-details-head {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: var(--bivomedia-ml-space-3);
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    border-radius: var(--bivomedia-ml-radius-md);
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+.bivomedia-folder-details-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--bivomedia-ml-radius-md);
+    background: var(--bivomedia-ml-panel);
+}
+
+.bivomedia-folder-details-icon .bivomedia-icon {
+    width: 21px;
+    height: 21px;
+}
+
+.bivomedia-folder-details-head strong,
+.bivomedia-folder-details-head span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bivomedia-folder-details-head strong {
+    color: var(--bivomedia-ml-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.bivomedia-folder-details-head span {
+    margin-top: 3px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 12px;
+}
+
+.bivomedia-folder-details-list {
+    display: grid;
+    gap: var(--bivomedia-ml-space-2);
+    margin: 0;
+}
+
+.bivomedia-folder-details-list > div {
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    min-height: 30px;
+    padding: 7px 9px;
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    border-radius: 8px;
+}
+
+.bivomedia-folder-details-list dt,
+.bivomedia-folder-details-list dd {
+    margin: 0;
+    font-size: 12px;
+}
+
+.bivomedia-folder-details-list dt {
+    color: var(--bivomedia-ml-muted);
+    font-weight: 650;
+}
+
+.bivomedia-folder-details-list dd {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    gap: 7px;
+    color: var(--bivomedia-ml-text);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.bivomedia-folder-details-color {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--bivomedia-ml-panel);
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--bivomedia-ml-text) 14%, transparent);
+}
+
+.bivomedia-modal-btn.danger {
+    color: var(--bivomedia-ml-danger);
+    border-color: rgba(220, 38, 38, 0.22);
+}
+
+.bivomedia-modal-btn.danger:hover {
+    background: var(--bivomedia-ml-danger-soft);
+    color: var(--bivomedia-ml-danger-strong);
+}

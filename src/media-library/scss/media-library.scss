@@ -1,0 +1,40 @@
+// Media Library sidebar app (main.js). Tokens and shared rules, then the base
+// layer (layout and behaviour), then the theme layer (look). Where a theme
+// partial sets a property, the base does not repeat it, except where the class
+// is also used outside #bivomedia-ml-sidebar (teleported menus and modals,
+// markup injected into WP's screen, shared classes such as .active).
+@use 'tokens';
+@use 'shared';
+
+@use 'base/container';
+@use 'base/resize-handle';
+@use 'base/folder-tree';
+@use 'base/context-menu';
+@use 'base/breadcrumb';
+@use 'base/folder-empty';
+@use 'base/empty-state';
+@use 'base/bulk-bar';
+@use 'base/tags';
+@use 'base/modal';
+@use 'base/sorting';
+@use 'base/drag';
+@use 'base/uploads';
+@use 'base/responsive';
+@use 'base/scrollbar';
+@use 'base/rtl';
+@use 'base/list-table';
+
+@use 'theme/sidebar';
+@use 'theme/toolbar';
+@use 'theme/folder-tree' as theme-folder-tree;
+@use 'theme/smart-views';
+@use 'theme/empty-state' as theme-empty-state;
+@use 'theme/menus';
+@use 'theme/bulk-bar' as theme-bulk-bar;
+@use 'theme/modal' as theme-modal;
+@use 'theme/context-menu' as theme-context-menu;
+@use 'theme/breadcrumb' as theme-breadcrumb;
+@use 'theme/folder-empty' as theme-folder-empty;
+@use 'theme/responsive' as theme-responsive;
+@use 'theme/a11y';
+@use 'reduced-motion';

@@ -1,0 +1,635 @@
+// Dashboard page and its panels (components/dashboard/). Unscoped, so the
+// panels carry no styles of their own; loaded by Dashboard.vue.
+
+.bivomedia-dashboard {
+    max-width: 940px;
+
+    .bivomedia-stale-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--bivomedia-admin-warning);
+        font-size: 11px;
+        font-weight: 600;
+
+        .el-icon {
+            font-size: 13px;
+        }
+    }
+
+    .bivomedia-refresh-button {
+        flex: 0 0 auto;
+        font-size: 12px;
+        color: var(--bivomedia-admin-muted);
+
+        &:hover {
+            color: var(--bivomedia-admin-primary);
+        }
+    }
+
+    // ── Library health ──────────────────────────────────────────────────────
+
+    .bivomedia-health-panel .el-card__body {
+        padding: 0;
+    }
+
+    .bivomedia-meter-block {
+        padding: 18px 16px 16px;
+    }
+
+    .bivomedia-meter-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .bivomedia-meter-headline {
+        margin: 0;
+        color: var(--bivomedia-admin-text);
+        font-size: 14px;
+        line-height: 1.4;
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    .bivomedia-meter-value {
+        flex: 0 0 auto;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--bivomedia-admin-text);
+
+        &.is-success { color: var(--bivomedia-admin-success); }
+        &.is-warning { color: var(--bivomedia-admin-warning); }
+    }
+
+    .bivomedia-meter {
+        position: relative;
+        height: 8px;
+        margin-top: 12px;
+        border-radius: 999px;
+        background: var(--bivomedia-admin-border-soft);
+        overflow: hidden;
+    }
+
+    .bivomedia-meter-fill {
+        position: absolute;
+        inset: 0;
+        transform-origin: left center;
+        border-radius: inherit;
+
+        [dir="rtl"] & { transform-origin: right center; }
+        background: var(--bivomedia-admin-primary);
+        transition: transform var(--bivomedia-dur-reveal) var(--bivomedia-ease-out);
+
+        &.is-success { background: var(--bivomedia-admin-success); }
+        &.is-warning { background: var(--bivomedia-admin-warning-fill); }
+    }
+
+    .bivomedia-meter-meta {
+        margin: 10px 0 0;
+        color: var(--bivomedia-admin-muted);
+        font-size: 12px;
+        line-height: 1.45;
+
+        span {
+            margin: 0 5px;
+            color: var(--bivomedia-admin-separator);
+        }
+    }
+
+    // ── What still needs doing ──────────────────────────────────────────────
+
+    .bivomedia-attention {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .bivomedia-attention-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 13px 16px;
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+    }
+
+    // The count leads the row — a real figure doing the job a coloured stripe
+    // would otherwise be faking.
+    .bivomedia-attention-count {
+        flex: 0 0 auto;
+        min-width: 52px;
+        color: var(--bivomedia-admin-warning);
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .bivomedia-attention-text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .bivomedia-attention-title {
+        color: var(--bivomedia-admin-text);
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 1.4;
+    }
+
+    .bivomedia-attention-desc {
+        margin-top: 2px;
+        color: var(--bivomedia-admin-muted);
+        font-size: 12px;
+        line-height: 1.45;
+        max-width: 62ch;
+        text-wrap: pretty;
+    }
+
+    .bivomedia-attention-action {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 32px;
+        padding: 0 12px;
+        border: 1px solid var(--bivomedia-admin-border);
+        border-radius: 6px;
+        background: var(--bivomedia-admin-panel);
+        color: var(--bivomedia-admin-text);
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: border-color var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    background var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+        .el-icon {
+            font-size: 13px;
+        }
+
+        &:hover {
+            border-color: var(--bivomedia-admin-primary);
+            background: var(--bivomedia-admin-primary-soft);
+            color: var(--bivomedia-admin-primary);
+        }
+
+        &:focus-visible {
+            outline: none;
+            border-color: var(--bivomedia-admin-primary);
+            box-shadow: 0 0 0 3px var(--bivomedia-admin-focus-ring);
+        }
+    }
+
+    .bivomedia-attention-row.is-clear {
+        color: var(--bivomedia-admin-text);
+    }
+
+    .bivomedia-attention-clear-icon {
+        flex: 0 0 auto;
+        width: 52px;
+        font-size: 20px;
+        color: var(--bivomedia-admin-success);
+    }
+
+    // ── Loading and empty ───────────────────────────────────────────────────
+
+    .bivomedia-health-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px 16px;
+    }
+
+    .bivomedia-skeleton-bar {
+        display: block;
+        height: 12px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, var(--bivomedia-admin-skeleton), var(--bivomedia-admin-skeleton-sheen), var(--bivomedia-admin-skeleton));
+        background-size: 200% 100%;
+        animation: bivomedia-skeleton-scan 1.4s ease-in-out infinite;
+
+        &--headline { width: 46%; }
+        &--meter { height: 8px; width: 100%; }
+        &--row { height: 26px; width: 78%; }
+    }
+
+    .bivomedia-empty {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 16px;
+    }
+
+    .bivomedia-empty-icon {
+        flex: 0 0 auto;
+        font-size: 26px;
+        color: var(--bivomedia-admin-empty-icon);
+
+        &.is-error {
+            color: var(--bivomedia-admin-danger);
+        }
+    }
+
+    .bivomedia-empty-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        strong {
+            color: var(--bivomedia-admin-text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        span {
+            color: var(--bivomedia-admin-muted);
+            font-size: 12px;
+            line-height: 1.5;
+            max-width: 62ch;
+        }
+    }
+
+    // ── Where to work ───────────────────────────────────────────────────────
+
+    .bivomedia-jump {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 13px 16px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+        & + .bivomedia-jump {
+            border-top: 1px solid var(--bivomedia-admin-border-soft);
+        }
+
+        &:hover {
+            background: var(--bivomedia-admin-panel-soft);
+
+            .bivomedia-jump-icon {
+                background: var(--bivomedia-admin-primary-soft);
+                color: var(--bivomedia-admin-primary);
+            }
+        }
+
+        &:hover .bivomedia-jump-arrow {
+            color: var(--bivomedia-admin-primary);
+            transform: translateX(2px);
+
+            [dir="rtl"] & { transform: translateX(-2px); }
+        }
+
+        &:focus-visible {
+            outline: none;
+            background: var(--bivomedia-admin-primary-soft);
+            box-shadow: inset 0 0 0 2px var(--bivomedia-admin-focus-ring);
+        }
+    }
+
+    .bivomedia-jump-icon {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        background: var(--bivomedia-admin-panel-soft);
+        border: 1px solid var(--bivomedia-admin-border-soft);
+        color: var(--bivomedia-admin-muted);
+        transition: background var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+        .el-icon {
+            font-size: 15px;
+        }
+    }
+
+    .bivomedia-jump-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        strong {
+            color: var(--bivomedia-admin-text);
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        span {
+            color: var(--bivomedia-admin-muted);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+    }
+
+    .bivomedia-jump-arrow {
+        flex: 0 0 auto;
+        color: var(--bivomedia-admin-muted);
+        font-size: 14px;
+        transition: transform var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+    }
+
+    // ── Pro (Free installs only) ────────────────────────────────────────────
+
+    .bivomedia-pro-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bivomedia-pro-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 0;
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+        background: transparent;
+        text-align: start;
+        font: inherit;
+
+        &:nth-child(1),
+        &:nth-child(2) {
+            border-top: 0;
+        }
+
+        &:nth-child(odd) {
+            border-inline-end: 1px solid var(--bivomedia-admin-border-soft);
+        }
+
+        &.is-linked {
+            cursor: pointer;
+            transition: background var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+            &:hover {
+                background: var(--bivomedia-admin-panel-soft);
+
+                .bivomedia-pro-item-title,
+                .bivomedia-pro-item-arrow {
+                    color: var(--bivomedia-admin-primary);
+                }
+            }
+
+            &:hover .bivomedia-pro-item-arrow {
+                transform: translateX(2px);
+
+                [dir="rtl"] & { transform: translateX(-2px); }
+            }
+
+            &:focus-visible {
+                outline: none;
+                background: var(--bivomedia-admin-primary-soft);
+                box-shadow: inset 0 0 0 2px var(--bivomedia-admin-focus-ring);
+            }
+        }
+    }
+
+    .bivomedia-pro-item-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    // The only cue that a row opens a screen, so it holds 3:1 at rest.
+    .bivomedia-pro-item-arrow {
+        flex: 0 0 auto;
+        color: var(--bivomedia-admin-muted);
+        font-size: 14px;
+        transition: transform var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+    }
+
+    .bivomedia-pro-item-title {
+        color: var(--bivomedia-admin-text);
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 1.4;
+        transition: color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+    }
+
+    .bivomedia-pro-item-desc {
+        color: var(--bivomedia-admin-muted);
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .bivomedia-pro-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+        background: var(--bivomedia-admin-primary-soft);
+    }
+
+    .bivomedia-pro-cta-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+
+        strong {
+            color: var(--bivomedia-admin-text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        span {
+            color: var(--bivomedia-admin-text-soft);
+            font-size: 12px;
+            line-height: 1.45;
+            max-width: 62ch;
+        }
+    }
+
+    // ── Support ─────────────────────────────────────────────────────────────
+
+    .bivomedia-support {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+        padding: 12px 4px 0;
+        border-top: 1px solid var(--bivomedia-admin-border-soft);
+    }
+
+    .bivomedia-support-text {
+        color: var(--bivomedia-admin-muted);
+        font-size: 12px;
+    }
+
+    .bivomedia-support-actions {
+        display: flex;
+        gap: 14px;
+    }
+
+    .bivomedia-support-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--bivomedia-admin-muted);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+        .el-icon {
+            font-size: 13px;
+        }
+
+        &:hover {
+            color: var(--bivomedia-admin-primary);
+        }
+
+        &:focus-visible {
+            outline: none;
+            color: var(--bivomedia-admin-primary);
+            text-decoration: underline;
+        }
+    }
+}
+
+// Shared: an anchor styled as the app's primary button (used where the target
+// is a real WordPress URL, so it stays a link — middle-click and copy work).
+.bivomedia-primary-link-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--bivomedia-admin-primary);
+    color: var(--bivomedia-admin-on-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--bivomedia-admin-primary-glow);
+    transition: background var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                box-shadow var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+    .el-icon {
+        font-size: 15px;
+    }
+
+    &:hover,
+    &:focus {
+        color: var(--bivomedia-admin-on-primary);
+        background: var(--bivomedia-admin-primary-strong);
+        box-shadow: var(--bivomedia-admin-primary-lift);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--bivomedia-admin-focus-ring);
+    }
+}
+
+@keyframes bivomedia-skeleton-scan {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (max-width: 782px) {
+    .bivomedia-dashboard {
+        .bivomedia-meter-head {
+            align-items: flex-start;
+            flex-direction: column-reverse;
+            gap: 6px;
+        }
+
+        .bivomedia-attention-row {
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+
+        .bivomedia-attention-count {
+            min-width: 0;
+        }
+
+        .bivomedia-attention-action {
+            min-height: 44px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .bivomedia-attention-clear-icon {
+            width: auto;
+        }
+
+        .bivomedia-empty {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .bivomedia-jump {
+            min-height: 56px;
+        }
+
+        .bivomedia-pro-list {
+            grid-template-columns: 1fr;
+        }
+
+        .bivomedia-pro-item {
+            border-top: 1px solid var(--bivomedia-admin-border-soft);
+
+            &:nth-child(1) {
+                border-top: 0;
+            }
+
+            &:nth-child(odd) {
+                border-inline-end: 0;
+            }
+        }
+
+        .bivomedia-pro-cta {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-dashboard {
+        .bivomedia-skeleton-bar {
+            animation: none;
+        }
+
+        .bivomedia-jump:hover .bivomedia-jump-arrow,
+        [dir="rtl"] & .bivomedia-jump:hover .bivomedia-jump-arrow,
+        .bivomedia-pro-item.is-linked:hover .bivomedia-pro-item-arrow,
+        [dir="rtl"] & .bivomedia-pro-item.is-linked:hover .bivomedia-pro-item-arrow {
+            transform: none;
+        }
+    }
+}

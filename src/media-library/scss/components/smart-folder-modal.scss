@@ -1,0 +1,225 @@
+// Smart folder (Views) modal; loaded by SmartFolderModal.vue.
+
+.bivomedia-smart-modal {
+    width: 520px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 48px);
+}
+
+.bivomedia-smart-body {
+    padding: 0;
+    overflow-y: auto;
+}
+
+.bivomedia-smart-intro {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--bivomedia-ml-muted);
+    border-bottom: 1px solid var(--bivomedia-ml-border-soft);
+
+    em {
+        font-style: normal;
+        color: var(--bivomedia-ml-text);
+    }
+}
+
+.bivomedia-smart-error {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--bivomedia-ml-danger);
+}
+
+// The modal is teleported to <body>, outside the #bivomedia-ml-sidebar scope
+// that sizes .bivomedia-icon — so any icon not covered by the shared modal rules has
+// no size at all and the SVG grows to fill its box.
+.bivomedia-smart-modal .bivomedia-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+
+.bivomedia-smart-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px 14px;
+    font-size: 12px;
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-smart-empty {
+    margin: 0;
+    padding: 14px;
+    font-size: 12px;
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-smart-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.bivomedia-smart-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+
+    & + .bivomedia-smart-row {
+        border-top: 1px solid var(--bivomedia-ml-border-soft);
+    }
+}
+
+.bivomedia-smart-row-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+}
+
+.bivomedia-smart-row-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.bivomedia-smart-row-name {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--bivomedia-ml-text);
+}
+
+// The rules are what tell one saved search from another, so they get a line
+// of their own rather than a tooltip.
+.bivomedia-smart-row-rules {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--bivomedia-ml-muted);
+    overflow-wrap: anywhere;
+}
+
+.bivomedia-smart-editor {
+    padding: 14px;
+    border-top: 1px solid var(--bivomedia-ml-border-soft);
+    background: var(--bivomedia-ml-panel-soft);
+
+    h4 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--bivomedia-ml-text);
+    }
+}
+
+.bivomedia-smart-field {
+    display: block;
+    margin-bottom: 12px;
+
+    > span {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 11px;
+        font-weight: 650;
+        color: var(--bivomedia-ml-muted);
+
+        small {
+            font-weight: 500;
+            opacity: 0.85;
+        }
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.bivomedia-smart-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bivomedia-smart-color {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &.is-active {
+        border-color: var(--bivomedia-ml-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--bivomedia-ml-primary);
+        outline-offset: 2px;
+    }
+}
+
+.bivomedia-smart-rule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+
+    select,
+    input {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+.bivomedia-smart-rule-remove {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bivomedia-ml-muted);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--bivomedia-ml-danger-soft);
+        color: var(--bivomedia-ml-danger);
+    }
+}
+
+.bivomedia-smart-match {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--bivomedia-ml-text);
+
+    label {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+}
+
+.bivomedia-smart-add-rule {
+    margin-top: 2px;
+}
+
+.bivomedia-smart-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bivomedia-smart-footer-spacer {
+    flex: 1 1 auto;
+}

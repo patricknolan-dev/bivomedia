@@ -1,0 +1,32 @@
+.DS_Store
+.sass-cache
+node_modules
+builds
+/assets
+/svn
+
+# local env files
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.playwright-mcp/
+.claude
+.codex
+.impeccable
+/dev-works
+/docs
+.AGENTS.md
+.CLAUDE.md

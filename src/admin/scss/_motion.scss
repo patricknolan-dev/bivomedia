@@ -1,0 +1,9 @@
+// Reduced motion: the duration tokens collapse to 1ms.
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --bivomedia-dur-fast: 1ms;
+        --bivomedia-dur-mid: 1ms;
+        --bivomedia-dur-reveal: 1ms;
+    }
+}

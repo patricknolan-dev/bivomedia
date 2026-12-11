@@ -1,0 +1,57 @@
+// Panel — the single card vocabulary shared by every admin page. An icon chip
+// carries the brand cue; the title stays ink so headings read as hierarchy, not
+// as something clickable. Accent budget belongs to actions and selection.
+
+.bivomedia-panel {
+    margin-bottom: 16px;
+
+    // Rows own their own padding so hairlines can run edge to edge.
+    &.bivomedia-panel--flush .el-card__body {
+        padding: 0;
+    }
+}
+
+.bivomedia-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bivomedia-panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--bivomedia-admin-primary-soft);
+    color: var(--bivomedia-admin-primary);
+
+    .el-icon {
+        font-size: 15px;
+    }
+}
+
+// Usually an <h3>; the margin and line-height undo wp-admin's heading defaults.
+.bivomedia-panel-title {
+    margin: 0;
+    margin-inline-end: auto;
+    color: var(--bivomedia-admin-text);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+// Headings that take focus after a view change are targets, not controls.
+.bivomedia-panel-title[tabindex="-1"]:focus {
+    outline: none;
+}
+
+.bivomedia-panel-header small,
+.bivomedia-panel-meta {
+    color: var(--bivomedia-admin-muted);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: end;
+}

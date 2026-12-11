@@ -1,0 +1,215 @@
+// Bulk alt text editor modal; loaded by AltTextEditorModal.vue.
+
+// ── AI generation ────────────────────────────────────────────────────────
+.bivomedia-alt-text-ai-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--bivomedia-ml-border-soft);
+    background: var(--bivomedia-ml-panel-soft);
+
+    > .bivomedia-icon {
+        width: 16px;
+        height: 16px;
+        color: var(--bivomedia-ml-primary);
+        flex: none;
+    }
+}
+
+.bivomedia-alt-text-ai-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--bivomedia-ml-text);
+
+    .bivomedia-icon {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+.bivomedia-alt-text-ai-hint {
+    font-size: 12px;
+    color: var(--bivomedia-ml-muted);
+}
+
+.bivomedia-alt-text-ai-hint.is-halted {
+    color: var(--bivomedia-ml-danger);
+}
+
+.bivomedia-alt-text-row-generate {
+    flex: none;
+    white-space: nowrap;
+}
+
+.bivomedia-alt-text-row-error {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--bivomedia-ml-danger);
+}
+
+// Doubled class: the shared .bivomedia-modal width loads after this file.
+.bivomedia-modal.bivomedia-alt-text-modal {
+    width: 680px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 48px);
+}
+
+.bivomedia-alt-text-body {
+    padding: 0;
+    overflow-y: auto;
+}
+
+.bivomedia-alt-text-loading,
+.bivomedia-alt-text-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 48px 14px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 13px;
+
+    .bivomedia-icon {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.bivomedia-alt-text-empty .bivomedia-icon {
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-alt-text-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.bivomedia-alt-text-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+
+    & + .bivomedia-alt-text-row {
+        border-top: 1px solid var(--bivomedia-ml-border-soft);
+    }
+}
+
+.bivomedia-alt-text-thumb {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    object-fit: cover;
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+.bivomedia-alt-text-thumb--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bivomedia-ml-empty-icon);
+
+    .bivomedia-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.bivomedia-alt-text-row-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bivomedia-alt-text-filename {
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bivomedia-alt-text-input-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.bivomedia-alt-text-row-main input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 32px;
+    margin: 0;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 7px;
+    padding: 0 10px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bivomedia-alt-text-row-main input:focus {
+    outline: none;
+    border-color: var(--bivomedia-ml-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bivomedia-ml-primary) 14%, transparent);
+}
+
+.bivomedia-alt-text-row-save {
+    flex: 0 0 auto;
+}
+
+.bivomedia-alt-text-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.bivomedia-alt-text-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bivomedia-alt-text-page-info {
+    color: var(--bivomedia-ml-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.bivomedia-alt-text-save-all {
+    margin-inline-start: auto;
+}
+
+@media (max-width: 782px) {
+    .bivomedia-modal.bivomedia-alt-text-modal {
+        width: 100%;
+    }
+
+    // Stacked: the pager centred, Save all modified full width below it.
+    .bivomedia-alt-text-pager {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .bivomedia-alt-text-save-all {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}

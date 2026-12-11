@@ -1,0 +1,36 @@
+// Folder column in list tables
+
+/* Crowded tables squeeze this to zero width, stacking the header one letter per
+   line. WooCommerce sets table-layout: fixed, which ignores min-width — hence
+   the explicit width; min-width covers auto-layout tables. */
+.wp-list-table th.column-bivomedia_folder {
+    width: 110px;
+}
+
+.wp-list-table th.column-bivomedia_folder,
+.wp-list-table td.column-bivomedia_folder {
+    min-width: 110px;
+    white-space: nowrap;
+}
+
+.wp-list-table td.column-bivomedia_folder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Beside the docked sidebar, core's percentage columns leave Title a sliver;
+   these give it back some of their share. Post-type screens only. */
+body.edit-php.bivomedia-ml-sidebar-docked .wp-list-table.fixed {
+    .column-author {
+        width: 8%;
+    }
+
+    .column-categories,
+    .column-tags {
+        width: 11%;
+    }
+
+    .column-date {
+        width: 12%;
+    }
+}

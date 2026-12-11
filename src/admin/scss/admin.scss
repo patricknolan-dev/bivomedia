@@ -1,0 +1,14 @@
+// Admin app (main.js): tokens, the app frame, the shared page vocabulary, then
+// direction and motion. Page-only rules live in pages/, loaded by their page.
+@use 'tokens';
+@use 'settings-page';
+@use 'app';
+@use 'page-header';
+@use 'panel';
+@use 'setting-row';
+@use 'no-access';
+@use 'pro-badge';
+@use 'pro-upgrade';
+@use 'responsive';
+@use 'rtl';
+@use 'motion';

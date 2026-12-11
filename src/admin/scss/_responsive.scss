@@ -1,0 +1,18 @@
+// Narrow admin widths.
+
+@media (max-width: 782px) {
+    .bivomedia-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bivomedia-setting-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .bivomedia-setting-row-desc {
+        max-width: none;
+    }
+}

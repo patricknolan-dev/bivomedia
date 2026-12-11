@@ -1,0 +1,80 @@
+// Sidebar Container
+
+#bivomedia-ml-sidebar {
+    position: fixed;
+    top: 32px; /* WP admin bar */
+    inset-inline-start: 160px; /* WP admin menu width */
+    bottom: 0;
+    z-index: var(--bivomedia-ml-z-sidebar);
+    overflow: visible;
+    font-size: 13px;
+    transition: inset-inline-start 0.2s ease;
+}
+
+.bivomedia-ml-sidebar-wrap {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    width: 100%;
+}
+
+.bivomedia-ml-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* Never scrolls itself; .bivomedia-ml-sidebar-scroll does, so the
+       brandbar and bulk bar stay in view. */
+    overflow: hidden;
+    transition: width 0.2s ease;
+}
+
+/* The one scrolling region: smart views, tags, and the folder tree. */
+.bivomedia-ml-sidebar-scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* No width transition while dragging (or booting, below). */
+.bivomedia-ml-resizing .bivomedia-ml-sidebar-inner,
+.bivomedia-ml-resizing #bivomedia-ml-sidebar,
+.bivomedia-ml-resizing #wpcontent {
+    transition: none !important;
+}
+
+/* Collapsed admin menu */
+.folded #bivomedia-ml-sidebar {
+    inset-inline-start: 36px;
+}
+
+/* Elementor's screens: after its navigation panel, below its top bar. */
+@media (min-width: 961px) {
+    .bivomedia-ml-active.e-has-sidebar-navigation #bivomedia-ml-sidebar {
+        top: calc(var(--editor-one-wordpress-admin-bar-height, 32px) + var(--editor-one-sidebar-admin-top-bar-height, 50px));
+        inset-inline-start: calc(var(--editor-one-sidebar-left-offset, 160px) + var(--editor-one-sidebar-navigation-width, 240px));
+    }
+}
+
+/* The content padding itself is printed inline for first paint by
+   SidebarAssets::reserveSidebarSpaceEarly(). */
+@media (min-width: 961px) {
+    .bivomedia-ml-active.bivomedia-ml-ready #wpcontent {
+        transition: padding-inline-start 0.2s ease;
+    }
+}
+
+.bivomedia-ml-active.bivomedia-ml-booting #wpcontent,
+.bivomedia-ml-active.bivomedia-ml-booting #bivomedia-ml-sidebar,
+.bivomedia-ml-active.bivomedia-ml-booting .bivomedia-ml-sidebar-inner {
+    transition: none !important;
+}
+
+/* !important so nothing under the pointer shows its own cursor mid-drag. */
+.bivomedia-ml-resizing {
+    user-select: none !important;
+    cursor: col-resize !important;
+}

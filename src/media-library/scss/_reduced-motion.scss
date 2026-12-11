@@ -1,0 +1,24 @@
+// Reduced motion for both Media Library bundles (sidebar and media modal).
+// The duration tokens collapse, and so does every literal duration on the
+// plugin's own elements: 1ms rather than none, so transitionend still fires.
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --bivomedia-dur-fast: 1ms;
+        --bivomedia-dur-mid: 1ms;
+        --bivomedia-dur-reveal: 1ms;
+    }
+
+    // !important: component rules set their own durations, and these must
+    // win over all of them. #wpcontent slides when the sidebar resizes.
+    [class*='bivomedia-'],
+    [class*='bivomedia-']::before,
+    [class*='bivomedia-']::after,
+    #bivomedia-ml-sidebar,
+    .bivomedia-ml-active #wpcontent {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

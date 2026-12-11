@@ -1,0 +1,21 @@
+// Pro badge — one pill, used everywhere Pro is referenced.
+
+.bivomedia-pro-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    color: var(--bivomedia-admin-warning);
+    background: var(--bivomedia-admin-warning-soft);
+    border: 1px solid var(--bivomedia-admin-warning-border);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+// Inline in a dense row, such as a nav item.
+.bivomedia-pro-tag--compact {
+    padding: 0 6px;
+    line-height: 1.5;
+}

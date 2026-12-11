@@ -1,0 +1,164 @@
+// Resize Handle
+
+.bivomedia-ml-resize-handle {
+    position: relative;
+    flex-shrink: 0;
+    width: 8px;
+    cursor: col-resize;
+    background: transparent;
+    /* A touch drag here must not scroll the page. */
+    touch-action: none;
+    z-index: var(--bivomedia-ml-z-resize-handle);
+}
+
+/* Drawn, not bordered, so the line can thicken inside the invisible 8px strip. */
+.bivomedia-ml-resize-handle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 1px;
+    transition: width 0.12s ease, background 0.12s ease;
+}
+
+.bivomedia-ml-resize-handle:hover::before,
+.bivomedia-ml-resize-handle:focus-visible::before,
+.bivomedia-ml-resizing .bivomedia-ml-resize-handle::before {
+    width: 3px;
+    background: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-resize-handle:focus {
+    outline: none;
+}
+
+/* A capsule on the line so the divider reads as draggable. */
+.bivomedia-ml-resize-grip {
+    position: absolute;
+    /* Level with the brandbar. */
+    top: calc(var(--bivomedia-ml-brandbar-h) / 2);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 14px;
+    height: 30px;
+    border-radius: 7px;
+    background: var(--bivomedia-ml-panel);
+    border: 1px solid var(--bivomedia-ml-wp-border-soft);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--bivomedia-ml-text) 8%, transparent);
+    padding: 0;
+    color: var(--bivomedia-ml-icon-quiet);
+    cursor: col-resize;
+    opacity: 0.85;
+    transition: opacity 0.12s ease, border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    z-index: var(--bivomedia-ml-z-resize-grip);
+}
+
+/* Collapsed, it is the only control left: always shown, click to expand. */
+.bivomedia-ml-resize-grip.collapsed {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.bivomedia-ml-resize-grip .bivomedia-icon {
+    width: 13px;
+    height: 13px;
+}
+
+/* Chevron at rest, grip bars on hover, cross-fading in place. */
+.bivomedia-ml-resize-grip:not(.collapsed)::before,
+.bivomedia-ml-resize-grip:not(.collapsed)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--bivomedia-ml-icon-quiet);
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 0.12s ease, background 0.12s ease;
+}
+
+.bivomedia-ml-resize-grip:not(.collapsed)::before {
+    left: calc(50% - 2px);
+}
+
+.bivomedia-ml-resize-grip:not(.collapsed)::after {
+    left: calc(50% + 1px);
+}
+
+.bivomedia-ml-resize-grip .bivomedia-icon {
+    transition: opacity 0.12s ease;
+}
+
+.bivomedia-ml-resize-handle:hover .bivomedia-ml-resize-grip:not(.collapsed)::before,
+.bivomedia-ml-resize-handle:hover .bivomedia-ml-resize-grip:not(.collapsed)::after,
+.bivomedia-ml-resize-grip:not(.collapsed):hover::before,
+.bivomedia-ml-resize-grip:not(.collapsed):hover::after,
+.bivomedia-ml-resize-grip:not(.collapsed):focus-visible::before,
+.bivomedia-ml-resize-grip:not(.collapsed):focus-visible::after,
+.bivomedia-ml-resizing .bivomedia-ml-resize-grip:not(.collapsed)::before,
+.bivomedia-ml-resizing .bivomedia-ml-resize-grip:not(.collapsed)::after {
+    opacity: 1;
+}
+
+.bivomedia-ml-resize-handle:hover .bivomedia-ml-resize-grip:not(.collapsed) .bivomedia-icon,
+.bivomedia-ml-resize-grip:not(.collapsed):hover .bivomedia-icon,
+.bivomedia-ml-resize-grip:not(.collapsed):focus-visible .bivomedia-icon,
+.bivomedia-ml-resizing .bivomedia-ml-resize-grip:not(.collapsed) .bivomedia-icon {
+    opacity: 0;
+}
+
+.bivomedia-ml-resize-handle:hover .bivomedia-ml-resize-grip,
+.bivomedia-ml-resize-handle:focus-visible .bivomedia-ml-resize-grip,
+.bivomedia-ml-resize-grip:hover,
+.bivomedia-ml-resize-grip:focus-visible,
+.bivomedia-ml-resizing .bivomedia-ml-resize-grip {
+    opacity: 1;
+    border-color: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-resize-grip:focus-visible {
+    outline: 2px solid var(--bivomedia-ml-primary);
+    outline-offset: 2px;
+}
+
+.bivomedia-ml-resize-handle:hover .bivomedia-ml-resize-grip::before,
+.bivomedia-ml-resize-handle:hover .bivomedia-ml-resize-grip::after,
+.bivomedia-ml-resizing .bivomedia-ml-resize-grip::before,
+.bivomedia-ml-resizing .bivomedia-ml-resize-grip::after {
+    background: var(--bivomedia-ml-primary);
+}
+
+/* When collapsed, handle is not draggable */
+.bivomedia-ml-resize-handle.collapsed {
+    cursor: default;
+}
+
+.bivomedia-ml-resize-handle.collapsed:hover::before,
+.bivomedia-ml-resize-handle.collapsed:focus-visible::before {
+    width: 1px;
+}
+
+.bivomedia-ml-btn-text {
+    background: none;
+    border: none;
+    color: var(--bivomedia-ml-primary);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 4px 0;
+    text-decoration: underline;
+}
+
+.bivomedia-ml-btn-text:hover {
+    color: var(--bivomedia-ml-primary-strong);
+}

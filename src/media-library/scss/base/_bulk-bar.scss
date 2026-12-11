@@ -1,0 +1,47 @@
+// Bulk Move Bar
+
+.bivomedia-ml-bulk-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--bivomedia-ml-space-2);
+    padding: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3);
+}
+
+.bivomedia-ml-bulk-info {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.bivomedia-ml-bulk-select {
+    flex: 1;
+    border: 1px solid var(--bivomedia-ml-wp-border);
+    padding: 4px 6px;
+    font-size: 12px;
+    background: var(--bivomedia-ml-panel);
+    min-width: 0;
+}
+
+.bivomedia-ml-bulk-tag-btn {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--bivomedia-ml-primary);
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-primary);
+    font-size: 12px;
+    font-weight: 650;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    .bivomedia-icon {
+        width: 13px;
+        height: 13px;
+    }
+}
+
+.bivomedia-ml-bulk-tag-btn:hover {
+    background: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-on-primary);
+}

@@ -1,0 +1,37 @@
+// Context Menu
+
+.bivomedia-ml-context-backdrop {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    bottom: 0;
+    z-index: var(--bivomedia-ml-z-context-backdrop);
+}
+
+.bivomedia-ml-context-menu {
+    position: fixed;
+    z-index: var(--bivomedia-ml-z-context-menu);
+}
+
+.bivomedia-ml-context-item {
+    cursor: pointer;
+    transition: background 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.bivomedia-ml-context-item .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.bivomedia-ml-context-divider {
+    height: 1px;
+}
+
+// ── Color Picker ────────────────────────────────────────────────────────────
+
+.bivomedia-ml-color-picker {
+    display: flex;
+    flex-wrap: wrap;
+}

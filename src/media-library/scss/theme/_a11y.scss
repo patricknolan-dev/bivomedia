@@ -1,0 +1,83 @@
+// Keyboard focus, reduced motion and touch targets. Last in the theme layer,
+// so these states win over the component rules above them.
+
+// ── Keyboard focus ─────────────────────────────────────────────────────────
+#bivomedia-ml-sidebar .bivomedia-ml-brand-icon:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-utility-btn:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-sort-trigger:focus-visible,
+/* Inset: an offset ring would be clipped on edge-to-edge menu items. */
+#bivomedia-ml-menus .bivomedia-ml-action-item:focus-visible,
+#bivomedia-ml-menus .bivomedia-ml-sort-item:focus-visible {
+    outline: none;
+    background: var(--bivomedia-ml-panel-soft);
+    box-shadow: inset 0 0 0 2px var(--bivomedia-ml-primary);
+}
+
+/* Standalone controls take the token's offset ring. */
+#bivomedia-ml-sidebar .bivomedia-ml-quick-filter:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-tag-chip:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-group-header:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-group-action:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-check:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-toggle:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-link:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-danger:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-bulk-select:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-bulk-tag-btn:focus-visible,
+#bivomedia-ml-sidebar .bivomedia-ml-btn-text:focus-visible,
+.bivomedia-ml-breadcrumb-bar a:focus-visible,
+.bivomedia-ml-mobile-trigger:focus-visible {
+    outline: none;
+    box-shadow: var(--bivomedia-ml-focus-ring);
+}
+
+/* Inset so the row's hover/selected fill stays readable. */
+#bivomedia-ml-sidebar .bivomedia-ml-folder:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--bivomedia-ml-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bivomedia-ml-sidebar .bivomedia-ml-utility-btn,
+    #bivomedia-ml-sidebar .bivomedia-ml-sort-trigger,
+    #bivomedia-ml-sidebar .bivomedia-ml-group-header,
+    #bivomedia-ml-sidebar .bivomedia-ml-group-chevron {
+        transition: none;
+    }
+
+    .bivomedia-modal-overlay,
+    .bivomedia-modal,
+    .bivomedia-modal-color-check {
+        animation: none;
+    }
+}
+
+// The hover-only actions button also shows on focus, and always on touch.
+#bivomedia-ml-sidebar .bivomedia-ml-folder:focus-visible .bivomedia-ml-folder-more,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-more:focus-visible {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    #bivomedia-ml-sidebar .bivomedia-ml-folder-more {
+        opacity: 1;
+    }
+}
+
+// Touch: 44px rows, and a 44px hit area round the 20px actions button.
+@media (pointer: coarse) {
+    #bivomedia-ml-sidebar .bivomedia-ml-folder,
+    #bivomedia-ml-sidebar .bivomedia-ml-quick-filter {
+        min-height: 44px;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-folder-more {
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -12px;
+        }
+    }
+}

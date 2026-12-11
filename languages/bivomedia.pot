@@ -1,0 +1,4337 @@
+# Copyright (C) 2026 patricknolan1
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BivoMedia 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bivomedia\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T19:02:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bivomedia\n"
+
+#. Plugin Name of the plugin
+#: bivomedia.php
+#: includes/Classes/Core/Menu.php:44
+#: includes/Classes/Core/Menu.php:45
+msgid "BivoMedia"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: bivomedia.php
+msgid "https://github.com/patricknolan-dev/bivomedia"
+msgstr ""
+
+#. Description of the plugin
+#: bivomedia.php
+msgid "Organize your media library, posts and pages into folders, fix missing alt text, and show any folder as a gallery."
+msgstr ""
+
+#. Author of the plugin
+#: bivomedia.php
+msgid "patricknolan1"
+msgstr ""
+
+#. Author URI of the plugin
+#: bivomedia.php
+msgid "https://github.com/patricknolan-dev"
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:92
+msgid "This feature requires BivoMedia Pro."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:97
+msgid "Invalid route."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:151
+msgid "Folder ID is required."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:155
+msgid "You do not have permission to view this folder."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:210
+#: includes/Classes/Controllers/AdminAjaxHandler.php:224
+msgid "No operation specified."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:230
+msgid "Could not undo that operation."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:337
+msgid "Settings reset to defaults."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:348
+#: includes/Classes/Controllers/AdminAjaxHandler.php:370
+#: includes/Classes/Controllers/AdminAjaxHandler.php:376
+#: includes/Classes/Controllers/AdminAjaxHandler.php:426
+#: includes/Classes/Core/MigrationExportHandler.php:41
+#: includes/Classes/Services/Migration/MigrationService.php:214
+msgid "This feature is turned off."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:365
+#: includes/Classes/Services/Migration/MigrationService.php:218
+msgid "You do not have permission to import folders here."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:382
+msgid "Could not preview that import."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:410
+msgid "Could not run that import."
+msgstr ""
+
+#: includes/Classes/Controllers/AdminAjaxHandler.php:433
+#: includes/Classes/Core/MigrationExportHandler.php:45
+#: includes/Classes/Services/Migration/MigrationService.php:118
+msgid "Unknown content type."
+msgstr ""
+
+#: includes/Classes/Controllers/Rest/AltTextController.php:55
+msgid "No items provided."
+msgstr ""
+
+#: includes/Classes/Controllers/Rest/FolderController.php:50
+#: includes/Classes/Controllers/Rest/FolderController.php:101
+#: includes/Classes/Controllers/Rest/FolderController.php:190
+msgid "Invalid folder ID."
+msgstr ""
+
+#: includes/Classes/Controllers/Rest/FolderController.php:60
+#: includes/Classes/Services/FolderService.php:618
+msgid "Could not move the selected items."
+msgstr ""
+
+#: includes/Classes/Controllers/Rest/FolderController.php:136
+msgid "No folders specified."
+msgstr ""
+
+#: includes/Classes/Controllers/Rest/FolderController.php:165
+msgid "Could not delete the selected folders."
+msgstr ""
+
+#. translators: %d: number of deleted folders that History cannot restore.
+#: includes/Classes/Controllers/Rest/FolderController.php:177
+#, php-format
+msgid "%d of them cannot be undone from History."
+msgid_plural "%d of them cannot be undone from History."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Classes/Controllers/Rest/MediaReplaceController.php:36
+msgid "Choose a file to upload."
+msgstr ""
+
+#. translators: %s: request parameter name
+#: includes/Classes/Controllers/Rest/RestController.php:108
+#, php-format
+msgid "Invalid value for %s."
+msgstr ""
+
+#. translators: %s: maximum number of items per request
+#: includes/Classes/Controllers/Rest/RestController.php:135
+#, php-format
+msgid "Too many items in one request (maximum %s)."
+msgstr ""
+
+#: includes/Classes/Controllers/Rest/RestController.php:166
+#: includes/Classes/Services/TransStrings.php:793
+msgid "Request failed."
+msgstr ""
+
+#: includes/Classes/Core/AttachmentActions.php:49
+msgid "Replacement file"
+msgstr ""
+
+#: includes/Classes/Core/AttachmentActions.php:50
+msgid "Replace"
+msgstr ""
+
+#: includes/Classes/Core/AttachmentActions.php:51
+msgid "Keep the current file name where possible"
+msgstr ""
+
+#: includes/Classes/Core/AttachmentActions.php:55
+msgid "Replace File"
+msgstr ""
+
+#: includes/Classes/Core/AttachmentActions.php:58
+msgid "Swaps the file but keeps this attachment, its folders, and everywhere it is used. The old file is kept so the replacement can be undone from History."
+msgstr ""
+
+#: includes/Classes/Core/MigrationExportHandler.php:33
+msgid "Security check failed."
+msgstr ""
+
+#: includes/Classes/Core/MigrationExportHandler.php:37
+msgid "Permission denied."
+msgstr ""
+
+#: includes/Classes/Core/MigrationExportHandler.php:51
+msgid "Could not build the export."
+msgstr ""
+
+#: includes/Classes/Core/PostFolderIntegration.php:152
+#: includes/Classes/Services/TransStrings.php:445
+msgid "Folder"
+msgstr ""
+
+#: includes/Classes/Core/PostFolderIntegration.php:258
+msgid "All Folders"
+msgstr ""
+
+#: includes/Classes/Core/PostFolderIntegration.php:259
+#: includes/Classes/Services/OperationLog.php:524
+#: includes/Classes/Services/TransStrings.php:945
+msgid "Uncategorized"
+msgstr ""
+
+#: includes/Classes/Core/PostTypeSupport.php:63
+#: includes/Classes/Services/TransStrings.php:575
+msgid "Media"
+msgstr ""
+
+#: includes/Classes/Core/PostTypeSupport.php:64
+#: includes/Classes/Services/TransStrings.php:737
+msgid "Posts"
+msgstr ""
+
+#: includes/Classes/Core/PostTypeSupport.php:65
+#: includes/Classes/Services/TransStrings.php:715
+msgid "Pages"
+msgstr ""
+
+#: includes/Classes/Core/PostTypeSupport.php:147
+#: includes/Classes/Services/TransStrings.php:198
+msgid "All Media"
+msgstr ""
+
+#: includes/Classes/Helpers/Helper.php:25
+msgid "Your login session has changed. Reload the page and try again."
+msgstr ""
+
+#: includes/Classes/Helpers/Helper.php:37
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:337
+msgid "Date"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:338
+#: includes/Classes/Services/TransStrings.php:641
+msgid "Name"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:339
+msgid "Modified"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:340
+msgid "Size"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:341
+msgid "Type"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:356
+msgid "Classic"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:357
+msgid "Compact"
+msgstr ""
+
+#: includes/Classes/Models/SettingsModel.php:358
+msgid "Minimal"
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:66
+#: includes/Classes/Services/FolderService.php:72
+msgid "You do not have permission to create folders here."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:78
+msgid "Parent folder not found."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:82
+msgid "Parent folder belongs to a different content type."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:91
+#: includes/Classes/Services/FolderService.php:153
+#: includes/Classes/Services/FolderService.php:710
+msgid "Folder name is required."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:95
+#: includes/Classes/Services/FolderService.php:159
+#: includes/Classes/Services/FolderService.php:195
+msgid "A folder with this name already exists in the same location."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:106
+#: includes/Classes/Services/TransStrings.php:418
+msgid "Failed to create folder."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:115
+msgid "Folder created successfully."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:130
+#: includes/Classes/Services/FolderService.php:230
+#: includes/Classes/Services/FolderService.php:547
+msgid "Folder not found."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:134
+#: includes/Classes/Services/FolderService.php:540
+msgid "You do not have permission to edit this folder."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:169
+msgid "A folder cannot be its own parent."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:174
+msgid "You do not have permission to move folders there."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:179
+msgid "Cannot move folder into one of its subfolders."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:184
+msgid "Target parent folder not found."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:187
+msgid "Cannot move a folder into another content type's folder."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:206
+msgid "No changes provided."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:210
+msgid "Failed to update folder."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:219
+msgid "Folder updated successfully."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:235
+msgid "You do not have permission to delete this folder."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:249
+msgid "You do not have permission to move this folder's subfolders to its parent."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/FolderService.php:257
+#, php-format
+msgid "Cannot delete: a folder named \"%s\" already exists where its subfolder would move to. Rename or move it first."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:280
+msgid "Failed to delete folder."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:299
+msgid "Folder deleted successfully."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:308
+msgid "It held too many items to be undone from History."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:310
+msgid "It could not be written to History, so it cannot be undone."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:535
+msgid "You do not have permission to move these items out of their folders."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:550
+msgid "That folder belongs to a different content type."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:555
+msgid "No media items specified."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:613
+msgid "You do not have permission to move these items."
+msgstr ""
+
+#: includes/Classes/Services/FolderService.php:714
+msgid "Folder name is too long."
+msgstr ""
+
+#: includes/Classes/Services/GalleryService.php:368
+msgid "Image viewer"
+msgstr ""
+
+#: includes/Classes/Services/GalleryService.php:369
+#: includes/Classes/Services/TransStrings.php:259
+msgid "Close"
+msgstr ""
+
+#: includes/Classes/Services/GalleryService.php:370
+msgid "Previous image"
+msgstr ""
+
+#: includes/Classes/Services/GalleryService.php:371
+msgid "Next image"
+msgstr ""
+
+#. translators: 1: image number, 2: number of images
+#: includes/Classes/Services/GalleryService.php:373
+#, php-format
+msgid "Image %1$s of %2$s"
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:39
+msgid "That is not an attachment."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:45
+msgid "The current file is missing, so there is nothing to replace."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:58
+msgid "This file is stored outside the uploads folder, so it cannot be replaced here."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:84
+msgid "Could not keep a copy of the current file, so the replacement was not made."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:98
+#: includes/Classes/Services/MediaReplaceService.php:118
+msgid "Could not write the new file into the uploads folder."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:147
+msgid "The file was swapped, but the attachment record could not be updated. Undo the replacement from History."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:167
+msgid "Replaced, but it could not be written to History, so this cannot be undone."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:299
+#: includes/Classes/Services/Migration/MigrationService.php:615
+msgid "No file was uploaded."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:303
+#: includes/Classes/Services/Migration/MigrationService.php:623
+msgid "The upload did not complete."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:317
+msgid "The upload was refused."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:336
+#: includes/Classes/Services/MediaReplaceService.php:340
+msgid "That file type is not allowed here."
+msgstr ""
+
+#. translators: %s: the largest upload this site accepts, e.g. "8 MB".
+#: includes/Classes/Services/MediaReplaceService.php:353
+#, php-format
+msgid "That file is larger than this site accepts (%s)."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:371
+msgid "There is not enough storage space left on this site for that file."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:375
+msgid "That file is larger than this network allows."
+msgstr ""
+
+#: includes/Classes/Services/MediaReplaceService.php:381
+msgid "This site has used its storage quota. Delete some files before uploading more."
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/FileBirdAdapter.php:27
+msgid "FileBird"
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/FileBirdAdapter.php:103
+msgid "FileBird \"collections\" (saved selections, not folders) are not imported."
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/FoldersAdapter.php:26
+msgid "Folders by Premio"
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/FoldersAdapter.php:74
+msgid "Folder colors carry over; sticky, pinned, locked and active-state flags have no equivalent here and are dropped."
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/JsonAdapter.php:29
+msgid "BivoMedia JSON backup"
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/RealMediaLibraryAdapter.php:27
+msgid "Real Media Library"
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/RealMediaLibraryAdapter.php:97
+msgid "Shortcut (secondary-reference) assignments are not imported — only a file's primary folder."
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/WickedFoldersAdapter.php:27
+msgid "Wicked Folders"
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/WickedFoldersAdapter.php:57
+msgid "Media library folders are a Wicked Folders Pro feature — if detected here, treat it as unverified rather than tested."
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/WpMediaFolderAdapter.php:28
+msgid "WP Media Folder (JoomUnited)"
+msgstr ""
+
+#: includes/Classes/Services/Migration/Adapters/WpMediaFolderAdapter.php:48
+msgid "BivoMedia reads this plugin's folders the same way other import tools do, but hasn't tested it against a live install. Check the preview before you import."
+msgstr ""
+
+#: includes/Classes/Services/Migration/ConflictResolver.php:87
+#: includes/Classes/Services/TransStrings.php:873
+msgid "Skip existing"
+msgstr ""
+
+#: includes/Classes/Services/Migration/ConflictResolver.php:88
+msgid "Reuse matching folders"
+msgstr ""
+
+#: includes/Classes/Services/Migration/ConflictResolver.php:89
+msgid "Create separate folders"
+msgstr ""
+
+#: includes/Classes/Services/Migration/ConflictResolver.php:90
+msgid "Manual resolution"
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:82
+msgid "Unknown import source."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:88
+msgid "This source does not have folders of that content type."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:93
+msgid "That plugin is not active on this site."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:144
+msgid "This folder structure is too large to export in one file."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:195
+msgid "A migration is already running. Try again in a minute."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:204
+msgid "Nothing is staged to import. Preview it again first."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:208
+msgid "The content type changed since this was staged. Preview it again."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:412
+msgid "Could not update this folder to match its source."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:459
+msgid "Could not import into the existing folder."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:569
+msgid "Failed to create this folder."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:620
+msgid "That file is too large to upload."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:629
+msgid "That file is larger than this site allows for a folder-structure import."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:638
+msgid "That file is not a BivoMedia folder-structure export (.json)."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:644
+msgid "Could not read the uploaded file."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:649
+msgid "That file is not valid JSON."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:653
+msgid "That file is not a BivoMedia folder-structure export."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:657
+msgid "This file needs a different version of BivoMedia to import."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:661
+msgid "That file is missing its folder list."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:667
+msgid "That file has more folders than this site allows importing at once."
+msgstr ""
+
+#: includes/Classes/Services/Migration/MigrationService.php:672
+msgid "That file has a malformed folder entry."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:117
+msgid "That operation is not in the log."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:121
+#: includes/Classes/Services/OperationLog.php:144
+msgid "That operation has already been undone."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:125
+msgid "That operation cannot be undone."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:131
+msgid "Nothing knows how to undo that operation."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:137
+msgid "The log entry has nothing to undo."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:157
+msgid "The undo could not be completed. Nothing was changed."
+msgstr ""
+
+#: includes/Classes/Services/OperationLog.php:166
+msgid "Nothing could be restored: what this operation changed is no longer there."
+msgstr ""
+
+#. translators: 1: items restored, 2: items the operation touched
+#: includes/Classes/Services/OperationLog.php:184
+#, php-format
+msgid "Restored %1$d of %2$d items; the rest are no longer there."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/OperationLog.php:641
+#, php-format
+msgid "%s (restored)"
+msgstr ""
+
+#. translators: 1: folder name, 2: number
+#: includes/Classes/Services/OperationLog.php:646
+#, php-format
+msgid "%1$s (%2$d)"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:15
+#, php-format
+msgid "“%s” could not be imported."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:17
+#, php-format
+msgid "\"%s\" duplicated successfully."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:19
+#, php-format
+msgid "“%s” has no files of its own"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:21
+#, php-format
+msgid "“%s” is empty"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:23
+#, php-format
+msgid "\"%s\" is now password protected."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:25
+#, php-format
+msgid "\"%s\" unlocked successfully."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:27
+#, php-format
+msgid "\"%s\" was deleted. Media files were kept safely."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:29
+#, php-format
+msgid "“%s” was skipped: its parent folder could not be found in the source."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:31
+#, php-format
+msgid "“%s” was skipped: its source folder is part of a circular reference."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:32
+msgid "(locked)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:33
+#: includes/views/public/gallery.php:104
+msgid "(opens in a new tab)"
+msgstr ""
+
+#. translators: 1: an operation, such as "Renamed 1 media item", 2: when it ran
+#: includes/Classes/Services/TransStrings.php:35
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: list of file names, 2: number of further files
+#: includes/Classes/Services/TransStrings.php:37
+#, php-format
+msgid "%1$s and %2$s more"
+msgstr ""
+
+#. translators: 1: number of items, 2: folder name
+#: includes/Classes/Services/TransStrings.php:39
+#, php-format
+msgid "%1$s item moved to \"%2$s\"."
+msgstr ""
+
+#. translators: 1: number of items, 2: folder name
+#: includes/Classes/Services/TransStrings.php:41
+#, php-format
+msgid "%1$s items moved to \"%2$s\"."
+msgstr ""
+
+#. translators: 1: size uploaded so far, 2: total size
+#: includes/Classes/Services/TransStrings.php:43
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#. translators: 1: files uploaded, 2: files in the upload
+#: includes/Classes/Services/TransStrings.php:45
+#, php-format
+msgid "%1$s of %2$s files uploaded"
+msgstr ""
+
+#. translators: 1: files uploaded, 2: files picked, 3: files that failed
+#: includes/Classes/Services/TransStrings.php:47
+#, php-format
+msgid "%1$s of %2$s files uploaded, %3$s failed."
+msgstr ""
+
+#. translators: 1: media files in a folder, 2: all media files
+#: includes/Classes/Services/TransStrings.php:49
+#, php-format
+msgid "%1$s of %2$s media files are in a folder"
+msgstr ""
+
+#. translators: 1: first row shown, 2: last row shown, 3: number of operations
+#: includes/Classes/Services/TransStrings.php:51
+#, php-format
+msgid "%1$s–%2$s of %3$s"
+msgstr ""
+
+#. translators: 1: folder name, 2: why it failed (a full sentence)
+#: includes/Classes/Services/TransStrings.php:53
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: 1: operation name, 2: number of items
+#: includes/Classes/Services/TransStrings.php:55
+#, php-format
+msgid "%1$s: %2$s item"
+msgstr ""
+
+#. translators: 1: operation name, 2: number of items
+#: includes/Classes/Services/TransStrings.php:57
+#, php-format
+msgid "%1$s: %2$s items"
+msgstr ""
+
+#. translators: %s: number of unsaved alt texts
+#: includes/Classes/Services/TransStrings.php:59
+#, php-format
+msgid "%s alt texts on this page aren't saved. Leave them?"
+msgstr ""
+
+#. translators: %s: AI provider name
+#: includes/Classes/Services/TransStrings.php:61
+#, php-format
+msgid "%s configuration"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:63
+#, php-format
+msgid "%s could not be deleted."
+msgstr ""
+
+#. translators: %s: number of days
+#: includes/Classes/Services/TransStrings.php:65
+#, php-format
+msgid "%s day ago"
+msgstr ""
+
+#. translators: %s: number of days
+#: includes/Classes/Services/TransStrings.php:67
+#, php-format
+msgid "%s days ago"
+msgstr ""
+
+#. translators: %s: content type, e.g. "Media" or "Posts"
+#: includes/Classes/Services/TransStrings.php:69
+#, php-format
+msgid "%s default folder"
+msgstr ""
+
+#. translators: %s: number of features
+#: includes/Classes/Services/TransStrings.php:71
+#, php-format
+msgid "%s feature"
+msgstr ""
+
+#. translators: %s: number of features
+#: includes/Classes/Services/TransStrings.php:73
+#, php-format
+msgid "%s features"
+msgstr ""
+
+#. translators: %s: number of files
+#: includes/Classes/Services/TransStrings.php:75
+#, php-format
+msgid "%s file uploaded into its folder."
+msgstr ""
+
+#. translators: %s: number of files
+#: includes/Classes/Services/TransStrings.php:77
+#, php-format
+msgid "%s files uploaded into their folders."
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:79
+#, php-format
+msgid "%s folder"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:81
+#, php-format
+msgid "%s folder already matches by identity"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:83
+#, php-format
+msgid "%s folder created"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:85
+#, php-format
+msgid "%s folder matched or reused"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:87
+#, php-format
+msgid "%s folder read"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:89
+#, php-format
+msgid "%s folder skipped"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:91
+#, php-format
+msgid "%s folder was deleted."
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:93
+#, php-format
+msgid "%s folder would be created"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:95
+#, php-format
+msgid "%s folders"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:97
+#, php-format
+msgid "%s folders already match by identity"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:99
+#, php-format
+msgid "%s folders created"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:101
+#, php-format
+msgid "%s folders matched or reused"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:103
+#, php-format
+msgid "%s folders read"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:105
+#, php-format
+msgid "%s folders skipped"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:107
+#, php-format
+msgid "%s folders were deleted."
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:109
+#, php-format
+msgid "%s folders would be created"
+msgstr ""
+
+#. translators: %s: number of hours
+#: includes/Classes/Services/TransStrings.php:111
+#, php-format
+msgid "%s hour ago"
+msgstr ""
+
+#. translators: %s: number of hours
+#: includes/Classes/Services/TransStrings.php:113
+#, php-format
+msgid "%s hours ago"
+msgstr ""
+
+#. translators: %s: number of images
+#: includes/Classes/Services/TransStrings.php:115
+#: includes/views/public/gallery.php:33
+#, php-format
+msgid "%s image"
+msgid_plural "%s images"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images
+#: includes/Classes/Services/TransStrings.php:117
+#, php-format
+msgid "%s images"
+msgstr ""
+
+#. translators: %s: number of items in the list
+#: includes/Classes/Services/TransStrings.php:119
+#, php-format
+msgid "%s item"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/Classes/Services/TransStrings.php:121
+#, php-format
+msgid "%s item couldn't be matched"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/Classes/Services/TransStrings.php:123
+#, php-format
+msgid "%s item couldn't be matched and will be skipped"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/Classes/Services/TransStrings.php:125
+#, php-format
+msgid "%s item would be filed"
+msgstr ""
+
+#. translators: %s: number of items in the list
+#: includes/Classes/Services/TransStrings.php:127
+#, php-format
+msgid "%s items"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/Classes/Services/TransStrings.php:129
+#, php-format
+msgid "%s items couldn't be matched"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/Classes/Services/TransStrings.php:131
+#, php-format
+msgid "%s items couldn't be matched and will be skipped"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/Classes/Services/TransStrings.php:133
+#, php-format
+msgid "%s items would be filed"
+msgstr ""
+
+#. translators: %s: number of minutes
+#: includes/Classes/Services/TransStrings.php:135
+#, php-format
+msgid "%s min ago"
+msgstr ""
+
+#. translators: %s: number of conflicting names
+#: includes/Classes/Services/TransStrings.php:137
+#, php-format
+msgid "%s name already exists under the same parent. Choose how to resolve each, or pick one rule for all of them:"
+msgstr ""
+
+#. translators: %s: number of conflicting names
+#: includes/Classes/Services/TransStrings.php:139
+#, php-format
+msgid "%s names already exist under the same parent. Choose how to resolve each, or pick one rule for all of them:"
+msgstr ""
+
+#. translators: %s: number of operations
+#: includes/Classes/Services/TransStrings.php:141
+#, php-format
+msgid "%s operation"
+msgstr ""
+
+#. translators: %s: number of operations
+#: includes/Classes/Services/TransStrings.php:143
+#, php-format
+msgid "%s operations"
+msgstr ""
+
+#. translators: %s: number of posts and pages
+#: includes/Classes/Services/TransStrings.php:145
+#, php-format
+msgid "%s post or page filed"
+msgstr ""
+
+#. translators: %s: number of posts and pages
+#: includes/Classes/Services/TransStrings.php:147
+#, php-format
+msgid "%s posts and pages filed"
+msgstr ""
+
+#. translators: %s: number of results
+#: includes/Classes/Services/TransStrings.php:149
+#, php-format
+msgid "%s result"
+msgstr ""
+
+#. translators: %s: number of results
+#: includes/Classes/Services/TransStrings.php:151
+#, php-format
+msgid "%s results"
+msgstr ""
+
+#. translators: %s: number of selected folders or items
+#: includes/Classes/Services/TransStrings.php:153
+#, php-format
+msgid "%s selected"
+msgstr ""
+
+#. translators: %s: number of items skipped
+#: includes/Classes/Services/TransStrings.php:155
+#, php-format
+msgid "%s skipped."
+msgstr ""
+
+#. translators: %s: number of tags
+#: includes/Classes/Services/TransStrings.php:157
+#, php-format
+msgid "%s tag"
+msgstr ""
+
+#. translators: %s: number of tags
+#: includes/Classes/Services/TransStrings.php:159
+#, php-format
+msgid "%s tags"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:160
+msgid "1 name already exists under the same parent. Choose how to resolve it:"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:161
+msgid "A \"used in 12 posts\" count next to each file, without opening anything."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:162
+msgid "A clear warning before you remove a file something is still pointing at."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:163
+msgid "A file that looks unused is the one most likely to break a page. Usage tracking removes the doubt."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:164
+msgid "A newer operation changed the same files. Undoing this one also reverses it:"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:165
+msgid "A single JSON file with every folder, its colour, and what's filed in it — for a backup, or to move this structure to another BivoMedia site."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:166
+msgid "A smart folder is a saved search, not a container. Nothing is moved into one — it always shows whatever currently matches its rules, like <em>PNGs added this year</em> or <em>anything with “invoice” in the name</em>."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:167
+msgid "A vision model looks at each image and writes one sentence describing it, in the bulk alt text editor."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:168
+msgid "Action failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:169
+msgid "Action performed successfully"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:170
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:172
+#, php-format
+msgid "Actions for %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:173
+msgid "Add images to it from the Media Library and they appear here — and in the gallery — automatically."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:174
+msgid "Add rule"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:175
+msgid "Added after"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:176
+msgid "Added before"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:178
+#, php-format
+msgid "Added to the \"%s\" folder when saved"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:179
+msgid "Adds a color swatch to every folder row so you can spot a folder in the tree without reading its name."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:180
+msgid "Adds a folder chooser to the uploader in the Media Library, so uploads land in the folder you pick instead of Uncategorized."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:181
+msgid "Adds a Generate button to the bulk alt text editor. The provider, model, and API key live on their own screen, since a key is not part of these settings and is never sent back to the browser."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:182
+msgid "Adds a Generate button to the bulk alt text editor. Turning this off hides it everywhere and leaves the settings below untouched."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:183
+msgid "Adds a Missing alt text entry under Smart folders in the Media Library sidebar, counting images with no alt text; it opens the bulk editor. Turning this off also skips the count query on every Media Library load."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:184
+msgid "Adds a Rename File control to the attachment editor. It renames every generated size too, updates the places the file is used, and leaves a redirect so links already published keep working."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:185
+msgid "Adds a Replace File control to the attachment editor, so a new file can take over an existing attachment without changing its ID, folders, or anywhere it is used. The file it replaces is kept, so the swap can be undone from History."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:186
+msgid "Adds saved searches to the Media Library sidebar — a folder that always shows whatever matches its rules, like PNGs added this year. Nothing is moved into one, so turning this off hides them and keeps the rules."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:187
+msgid "Administrators only"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:188
+msgid "After 1 day"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:189
+msgid "After 30 days"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:190
+msgid "After 7 days"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:191
+msgid "AI"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:192
+msgid "AI alt text"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:193
+msgid "AI Configuration"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:194
+msgid "AI model setup"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:195
+#: includes/views/public/gallery.php:36
+msgid "All"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:196
+msgid "All changes saved"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:197
+msgid "All images have alt text. Nice work!"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:199
+msgid "Already bought Pro? Install and activate the BivoMedia Pro add-on — this screen unlocks itself as soon as the license is active."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:200
+msgid "Also suggests file names and titles in the attachment editor"
+msgstr ""
+
+#. translators: %s: image file name
+#: includes/Classes/Services/TransStrings.php:202
+#, php-format
+msgid "Alt text for %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:203
+msgid "Alt text from the image itself"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:204
+msgid "Alt text from the picture itself, reviewed before it saves."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:205
+msgid "Alt text is the accessibility work everyone skips because it is one sentence times four thousand images."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:206
+msgid "API key"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:207
+msgid "Ascending"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:208
+msgid "Ask an administrator if you need it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:209
+msgid "Assign"
+msgstr ""
+
+#. translators: %s: number of selected items
+#: includes/Classes/Services/TransStrings.php:211
+#, php-format
+msgid "Assign or remove a tag on %s selected item"
+msgstr ""
+
+#. translators: %s: number of selected items
+#: includes/Classes/Services/TransStrings.php:213
+#, php-format
+msgid "Assign or remove a tag on %s selected items"
+msgstr ""
+
+#. translators: %s: number of entries that can still be undone
+#: includes/Classes/Services/TransStrings.php:215
+#, php-format
+msgid "At least %s of them can still be undone, and that is lost."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:216
+msgid "At least one content type must stay enabled."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:217
+msgid "Audio"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:218
+msgid "Authors and above"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:219
+msgid "Bigger models describe complicated images more accurately and cost more per image."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:220
+msgid "BivoMedia lives inside these screens"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:221
+msgid "BivoMedia navigation"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:222
+msgid "Black"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:223
+msgid "Bring folders over from another plugin, or back up and restore BivoMedia's own folder structure as a portable file. Nothing here ever changes the other plugin's own data — it is only ever read."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:224
+msgid "Build a view from type, size, date or folder rules"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:225
+msgid "Bulk alt text editor"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:226
+msgid "Bulk and destructive media operations, newest first. Anything still reversible can be undone from here — long after the toast has gone."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:227
+msgid "Bulk folder moves and cleanup deletions are recorded here, with an Undo for the ones that can be reversed."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:228
+msgid "Bulk generation with review"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:229
+msgid "Bulk select folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:230
+msgid "Bulk-assign tags to a whole selection"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:231
+msgid "Can't be undone"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:232
+msgid "Cancel"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:233
+msgid "Cancel edit"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:234
+msgid "Cancel rename"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:235
+msgid "Checking what's installed…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:236
+msgid "Checking…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:237
+msgid "Child folders follow their parent by default, so you set the rule once."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:238
+msgid "Choose a file first."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:239
+msgid "Choose a folder to build a gallery"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:240
+msgid "Choose a folder to preview"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:241
+msgid "Choose a folder…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:242
+msgid "Choose a tag…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:243
+msgid "Choose a type…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:244
+msgid "Choose file"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:245
+msgid "Classic shows folder icons at full row height, Compact tightens row spacing and text size, Minimal hides folder icons for the leanest sidebar."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:246
+msgid "Cleanup"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:247
+msgid "Cleanup and Usage are limited to administrators and the roles they allow under Permissions → Media tools. They work on the whole library, so anyone limited to selected folders can't use them."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:248
+msgid "Cleanup, usage tracking, and folder permissions for teams that can't afford a wrong delete."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:249
+msgid "Clear"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:250
+msgid "Clear all data on uninstall"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:251
+msgid "Clear all data on uninstall?"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:252
+msgid "Clear history"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:253
+msgid "Clear not undone"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:254
+msgid "Clear undone"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:255
+msgid "Click opens"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:256
+msgid "Click the <strong>Undo</strong> button to reverse the action"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:257
+msgid "Client and contributor accounts do not need the whole library. Permissions keep their view to their own work."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:258
+msgid "close"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:260
+msgid "Close Dialog"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:261
+msgid "Close folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:262
+msgid "Close Menu / Dialog"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:263
+msgid "Close quick folder switch"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:265
+#, php-format
+msgid "Collapse %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:266
+msgid "Collapse all"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:267
+msgid "Collapse All Folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:268
+msgid "Color"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:269
+msgid "Color change failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:270
+msgid "Colors"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:271
+msgid "Columns"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:272
+msgid "Compares your uploads folder against the library and finds files no media item claims — the ones WordPress cannot show you at all."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:273
+msgid "Completed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:274
+msgid "Content type"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:275
+msgid "Contents and counts update themselves as files arrive"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:276
+msgid "Continue"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:277
+msgid "Control folder access per WordPress role."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:278
+msgid "Controls that change available organization tools."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:279
+msgid "Copied"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:280
+msgid "Copy"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:281
+msgid "Copy a folder structure to reuse for new content."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:282
+msgid "Copy failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:283
+msgid "Copy it now. For security the link isn't stored, so it can't be shown again."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:284
+msgid "Copy shortcode"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:285
+msgid "Could not copy — select the shortcode and copy it manually."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:286
+msgid "Could not copy automatically. Select the link and copy it manually."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:287
+msgid "Could not create the folders."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:289
+#, php-format
+msgid "Could not delete \"%s\". Please try again."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:290
+msgid "Could not load the images."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:291
+msgid "Could not load the preview."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:292
+msgid "Could not save — you may not have permission to edit this image."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:293
+msgid "Could not save any of these — you may not have permission to edit them."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:294
+msgid "Could not save the alt text."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:296
+#, php-format
+msgid "Couldn't check for importable plugins: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:298
+#, php-format
+msgid "Couldn't load smart folders: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:300
+#, php-format
+msgid "Couldn't load the AI settings: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:302
+#, php-format
+msgid "Couldn't load the history: %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:303
+msgid "Couldn't load your saved settings. What's shown below is not what's stored — saving now would overwrite it with these defaults."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:305
+#, php-format
+msgid "Couldn't prepare the export: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:307
+#, php-format
+msgid "Couldn't preview this import: %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:308
+msgid "Couldn't reach the server. Check your connection and try again."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Classes/Services/TransStrings.php:310
+#, php-format
+msgid "Couldn't run this import: %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:311
+msgid "Couldn't save. Try again."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:312
+msgid "Create"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:313
+msgid "Create a secure link that can be stopped any time."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:314
+msgid "Create a smart folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:315
+msgid "Create clean copies without rebuilding folders by hand"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:316
+msgid "Create folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:317
+msgid "Create folder password…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:318
+msgid "Create one"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:319
+msgid "Create secure share links in seconds"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:320
+msgid "Create separate folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:321
+msgid "Create share link"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:322
+msgid "Create smart folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:323
+msgid "Create subfolder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:324
+msgid "Create your first folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:325
+msgid "Created"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:326
+msgid "Creating…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:327
+msgid "Current"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:328
+msgid "Custom"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:329
+msgid "Custom color"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:330
+msgid "Cyan"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:331
+msgid "Daily limit"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:332
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:333
+msgid "Data"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:334
+msgid "Decide which roles can see, edit, and upload into each folder."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:335
+msgid "Default browsing preferences for the admin workspace."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:336
+msgid "Default folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:337
+msgid "Default gallery layout"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:338
+msgid "Default layout for folder galleries."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:339
+msgid "Default sort"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:340
+msgid "Default sort order"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:341
+msgid "Default tree view"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:342
+msgid "Defaults for folders, browsing, and galleries. Changes apply everywhere BivoMedia appears — the Media Library sidebar, the Posts and Pages screens, and galleries."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:343
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:345
+#, php-format
+msgid "Delete \"%s\"?"
+msgstr ""
+
+#. translators: %s: smart folder name
+#: includes/Classes/Services/TransStrings.php:347
+#, php-format
+msgid "Delete “%s”? The files it matches are not touched."
+msgstr ""
+
+#. translators: %s: smart folder name
+#: includes/Classes/Services/TransStrings.php:349
+#, php-format
+msgid "Delete %s"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:351
+#, php-format
+msgid "Delete %s selected folder?"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:353
+#, php-format
+msgid "Delete %s selected folders?"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:354
+msgid "Delete failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:355
+msgid "Delete Selected Folder"
+msgstr ""
+
+#. translators: %s: tag name
+#: includes/Classes/Services/TransStrings.php:357
+#, php-format
+msgid "Delete tag \"%s\"? Items tagged with it will keep their other tags — only this one is removed."
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:359
+#, php-format
+msgid "Deleted %s folder"
+msgstr ""
+
+#. translators: %s: number of folders
+#: includes/Classes/Services/TransStrings.php:361
+#, php-format
+msgid "Deleted %s folders"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:363
+#, php-format
+msgid "Deleted %s media item"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:365
+#, php-format
+msgid "Deleted %s media items"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:366
+msgid "Deleting the plugin normally keeps your folders, tags, history and settings so they are there again if you reinstall. Turn this on to remove all of it — including kept originals from Replace File — when the plugin is deleted. Your media files are never touched."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:367
+msgid "Descending"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:368
+msgid "Descending puts the newest dates and the end of the alphabet first; ascending is the reverse."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:369
+msgid "Discard changes"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:370
+msgid "Dismiss"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:371
+msgid "Display"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:372
+msgid "Done"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:373
+msgid "Done selecting"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:374
+msgid "Done."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:375
+msgid "Download"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:376
+msgid "Download as ZIP"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:377
+msgid "Download complete folders in one click"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:378
+msgid "Download folders as ZIP"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:379
+msgid "Drag to resize — double-click to reset"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:380
+msgid "Drag to resize, click to hide"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:381
+msgid "Duplicate detection"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:382
+msgid "Duplicate failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:383
+msgid "Duplicate folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:384
+msgid "Duplicate folder structure in seconds"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:385
+msgid "Duplicate folders faster"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:387
+#, php-format
+msgid "Duplicating \"%s\"..."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:388
+msgid "Easily share folders with others for quick access and collaboration."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:389
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: smart folder name
+#: includes/Classes/Services/TransStrings.php:391
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:392
+msgid "Edit smart folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:393
+msgid "Editors and above"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:394
+msgid "Enable AI"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:395
+msgid "Enjoying BivoMedia? A review helps other site owners find it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:396
+msgid "Enter alt text…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:397
+msgid "Enter folder name…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:398
+msgid "Enter folder password…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:399
+msgid "Enter password"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:400
+msgid "Enter password…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:401
+msgid "Every file lands in the folder it came from"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:402
+msgid "Every file sits in a folder and every image has alt text. Nothing needs your attention."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:403
+msgid "Every Generate and Suggest is billed to this site's AI account."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:404
+msgid "Every post, page, and template that references a file, with a direct link to each one."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:405
+msgid "Everything is filed and described"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:407
+#, php-format
+msgid "Expand %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:408
+msgid "Expand all"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:409
+msgid "Expand All Folders"
+msgstr ""
+
+#. translators: %s: expiry date
+#: includes/Classes/Services/TransStrings.php:411
+#, php-format
+msgid "Expires %s"
+msgstr ""
+
+#. translators: %s: expiry date
+#: includes/Classes/Services/TransStrings.php:413
+#, php-format
+msgid "Expires %s."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:414
+msgid "Export"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:415
+msgid "Export a folder as a ZIP, or upload a whole tree at once."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:416
+msgid "Export this content type's folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:417
+msgid "Failed to assign tag."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:419
+msgid "Failed to create share link."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:420
+msgid "Failed to create tag."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:421
+msgid "Failed to delete tag."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:422
+msgid "Failed to duplicate folder."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:423
+msgid "Failed to load share link."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:424
+msgid "Failed to lock folder."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:425
+msgid "Failed to move items"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:426
+msgid "Failed to prepare download"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:427
+msgid "Failed to remove tag."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:428
+msgid "Failed to rename tag."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:429
+msgid "Failed to reset settings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:430
+msgid "Failed to save settings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:431
+msgid "Failed to stop sharing."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:432
+msgid "Failed to unlock folder."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:433
+msgid "Features"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:434
+msgid "File"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:435
+msgid "File not in a folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:436
+msgid "File type is"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:437
+msgid "Files not in a folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:438
+msgid "Filter by status"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:439
+msgid "Filter the library to one tag in a click"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:440
+msgid "Filtered"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:441
+msgid "Find empty or low-usage folders faster"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:442
+msgid "Find Folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:443
+msgid "Fix alt text"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:444
+msgid "folder"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:447
+#, php-format
+msgid "Folder \"%s\" created"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:449
+#, php-format
+msgid "Folder \"%s\" moved"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:450
+msgid "Folder backup (JSON)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:451
+msgid "Folder colors"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:452
+msgid "Folder deleted"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:453
+msgid "Folder details"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:454
+msgid "Folder download and import"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:455
+msgid "Folder duplicated"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:456
+msgid "Folder duplication"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:457
+msgid "Folder ID"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:458
+msgid "Folder locked"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:459
+msgid "Folder locking and sharing"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:460
+msgid "Folder name"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:461
+msgid "Folder permissions"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:462
+msgid "Folder Permissions"
+msgstr ""
+
+#. translators: %s: new folder name
+#: includes/Classes/Services/TransStrings.php:464
+#, php-format
+msgid "Folder renamed to \"%s\""
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:465
+msgid "Folder shared"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:466
+msgid "Folder sidebar in the media picker"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:467
+msgid "Folder tree"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:468
+msgid "Folder tree, drag and drop, tags, and bulk moves."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:469
+msgid "Folder unlocked"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:470
+msgid "Folder visibility"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:471
+msgid "Folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:472
+msgid "Folders deleted"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:473
+msgid "For a product's main image, gallery images and variation images, AI is told the product's name so the alt text can name it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:474
+msgid "Found, but it has no folders yet."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:475
+msgid "Freeze a folder so its contents cannot be moved or renamed by accident."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:476
+msgid "Full"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:477
+msgid "Gallery"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:478
+msgid "Gallery Builder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:479
+msgid "Gallery Preview"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:480
+msgid "General"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:481
+msgid "Generate"
+msgstr ""
+
+#. translators: %s: number of images without alt text
+#: includes/Classes/Services/TransStrings.php:483
+#, php-format
+msgid "Generate %s on this page"
+msgstr ""
+
+#. translators: %s: image file name
+#: includes/Classes/Services/TransStrings.php:485
+#, php-format
+msgid "Generate alt text for %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:486
+msgid "Generate for a whole selection one image at a time, watch the progress, cancel mid-run, and read every line before anything is saved."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:487
+msgid "Generate for one image or a whole page at once"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:488
+msgid "Generate with AI"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:489
+msgid "Generating"
+msgstr ""
+
+#. translators: 1: current image, 2: total images
+#: includes/Classes/Services/TransStrings.php:491
+#, php-format
+msgid "Generating %1$s of %2$s…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:492
+msgid "Get a key"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:493
+msgid "Get support"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:494
+msgid "Give collaborators quick access to folder media"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:495
+msgid "Go to Dashboard"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:496
+msgid "Grant view, edit, or upload rights on any folder, one WordPress role at a time."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:497
+msgid "Gray"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:498
+msgid "Green"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:499
+msgid "Grid"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:500
+msgid "Grid arranges images in even columns, Masonry preserves each image's natural height. Change the shortcode/block for a single gallery from the Gallery page."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:501
+msgid "Hide a folder entirely from roles that have no business seeing it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:502
+msgid "Hide a folder's media in the Media Library, list views and media pickers"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:503
+msgid "Hide folder IDs"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:504
+msgid "Hide folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:505
+msgid "Hide folders and their media from other users of the dashboard until they enter a password."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:506
+msgid "Hides this folder and its media from other users of the dashboard until they enter the password. The files themselves keep their public URLs."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:507
+msgid "History"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:508
+msgid "History pages"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:509
+msgid "How many media items load at once in the folder browser."
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:511
+#, php-format
+msgid "How to import “%s”"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:512
+msgid "Image missing alt text"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:513
+msgid "Image size"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:514
+msgid "Images"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:515
+msgid "Images missing alt text"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:516
+msgid "Import & Export"
+msgstr ""
+
+#. translators: %s: import source, e.g. a plugin name
+#: includes/Classes/Services/TransStrings.php:518
+#, php-format
+msgid "Import complete — %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:519
+msgid "Import from other plugins"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:520
+msgid "Incorrect password."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:521
+msgid "Indigo"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:522
+msgid "Inherited permissions"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:523
+msgid "invoice"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:524
+msgid "Item moved"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:525
+msgid "Items"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:526
+msgid "Items moved"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:527
+msgid "Items per page"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:528
+msgid "Its subfolders are empty too. Upload files here, or open All Media and drag files onto a folder in the sidebar."
+msgstr ""
+
+#. translators: %s: number of files
+#: includes/Classes/Services/TransStrings.php:530
+#, php-format
+msgid "Its subfolders hold %s file. Open one to see it."
+msgstr ""
+
+#. translators: %s: number of files
+#: includes/Classes/Services/TransStrings.php:532
+#, php-format
+msgid "Its subfolders hold %s files. Open one to see them."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:533
+msgid "Jump to a folder with search, colors, and recents."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:534
+msgid "Jump to any folder from the media library sidebar."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:535
+msgid "just now"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:536
+msgid "Keep admins in control with quick unlock access"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:537
+msgid "Keep editing"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:538
+msgid "Keep it"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:539
+msgid "Keep large media libraries easier to organize"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:540
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:541
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:542
+msgid "Keyboard shortcuts (?)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:543
+msgid "Large"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:544
+msgid "Large PNGs"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:545
+msgid "Layout"
+msgstr ""
+
+#. translators: %s: what the folders hold, e.g. "media" or "posts"
+#: includes/Classes/Services/TransStrings.php:547
+#, php-format
+msgid "Least %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:548
+msgid "Leave a review"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:549
+msgid "Let a vision model write your alt text, using your own provider account."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:550
+msgid "Library health"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:551
+msgid "Library stats unavailable"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:552
+msgid "Lightbox"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:553
+msgid "Link expires"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:554
+msgid "Loading history…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:555
+msgid "Loading images…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:556
+msgid "Loading share link…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:557
+msgid "Loading tags…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:558
+msgid "Loading…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:559
+msgid "Lock folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:560
+msgid "Lock folders against changes, share them by link."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:561
+msgid "Locked folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:562
+msgid "Locked folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:563
+msgid "Locked on this install"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:564
+msgid "Locking…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:565
+msgid "Loose files on disk"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:566
+msgid "Manage smart folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:567
+msgid "Manage tags"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:568
+msgid "Masonry"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:569
+msgid "Match all rules"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:570
+msgid "Match any rule"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:572
+#, php-format
+msgid "Matches an existing folder, \"%s\"."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:573
+msgid "Matches files by content, so the same image uploaded four times shows up once, with the original kept."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:574
+msgid "Maybe later"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:576
+msgid "Media cleanup"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:577
+msgid "Media Cleanup"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:578
+msgid "Media files were kept safely."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:579
+msgid "Media Library"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:580
+msgid "Media Usage Tracker"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:581
+msgid "Media, Posts and Pages. Turning a type off hides its folders everywhere in BivoMedia, including the folder tree and default-folder picker below."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:582
+msgid "Media, Posts and Pages. Turning a type off hides its folders everywhere in BivoMedia, including the folder tree and default-folder picker below. Folders for custom post types come with BivoMedia Pro."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:583
+msgid "Media, Posts, Pages, and any custom post types this site registers. Turning a type off hides its folders everywhere in BivoMedia, including the folder tree and default-folder picker below."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:584
+msgid "Medium"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:585
+msgid "Missing alt text"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:586
+msgid "Model"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:587
+msgid "More"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:588
+msgid "More actions"
+msgstr ""
+
+#. translators: %s: what the folders hold, e.g. "media" or "posts"
+#: includes/Classes/Services/TransStrings.php:590
+#, php-format
+msgid "Most %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:591
+msgid "Most libraries carry years of files nobody can account for. A scan tells you which ones are safe to remove, and why."
+msgstr ""
+
+#. translators: %s: number of files being dragged
+#: includes/Classes/Services/TransStrings.php:593
+#, php-format
+msgid "Move %s file"
+msgstr ""
+
+#. translators: %s: number of files being dragged
+#: includes/Classes/Services/TransStrings.php:595
+#, php-format
+msgid "Move %s files"
+msgstr ""
+
+#. translators: %s: number of selected items
+#: includes/Classes/Services/TransStrings.php:597
+#, php-format
+msgid "Move %s selected to"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:598
+msgid "Move failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:599
+msgid "Move failed."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:600
+msgid "Move folder to"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:601
+msgid "Move selected items to folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:602
+msgid "Move to folder..."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:603
+msgid "Move to…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:604
+msgid "Move undone successfully."
+msgstr ""
+
+#. translators: 1: number of items, 2: content type slug
+#: includes/Classes/Services/TransStrings.php:606
+#, php-format
+msgid "Moved %1$s %2$s item"
+msgstr ""
+
+#. translators: 1: number of items, 2: content type slug, 3: folder name
+#: includes/Classes/Services/TransStrings.php:608
+#, php-format
+msgid "Moved %1$s %2$s item to %3$s"
+msgstr ""
+
+#. translators: 1: number of items, 2: content type slug
+#: includes/Classes/Services/TransStrings.php:610
+#, php-format
+msgid "Moved %1$s %2$s items"
+msgstr ""
+
+#. translators: 1: number of items, 2: content type slug, 3: folder name
+#: includes/Classes/Services/TransStrings.php:612
+#, php-format
+msgid "Moved %1$s %2$s items to %3$s"
+msgstr ""
+
+#. translators: 1: number of media items, 2: folder name
+#: includes/Classes/Services/TransStrings.php:614
+#, php-format
+msgid "Moved %1$s media item to %2$s"
+msgstr ""
+
+#. translators: 1: number of media items, 2: folder name
+#: includes/Classes/Services/TransStrings.php:616
+#, php-format
+msgid "Moved %1$s media items to %2$s"
+msgstr ""
+
+#. translators: 1: number of items moved, 2: number of items asked for, 3: error message
+#: includes/Classes/Services/TransStrings.php:618
+#, php-format
+msgid "Moved %1$s of %2$s item, then the move stopped: %3$s"
+msgstr ""
+
+#. translators: 1: number of items moved, 2: number of items asked for, 3: error message
+#: includes/Classes/Services/TransStrings.php:620
+#, php-format
+msgid "Moved %1$s of %2$s items, then the move stopped: %3$s"
+msgstr ""
+
+#. translators: 1: number of pages, 2: folder name
+#: includes/Classes/Services/TransStrings.php:622
+#, php-format
+msgid "Moved %1$s page to %2$s"
+msgstr ""
+
+#. translators: 1: number of pages, 2: folder name
+#: includes/Classes/Services/TransStrings.php:624
+#, php-format
+msgid "Moved %1$s pages to %2$s"
+msgstr ""
+
+#. translators: 1: number of posts, 2: folder name
+#: includes/Classes/Services/TransStrings.php:626
+#, php-format
+msgid "Moved %1$s post to %2$s"
+msgstr ""
+
+#. translators: 1: number of posts, 2: folder name
+#: includes/Classes/Services/TransStrings.php:628
+#, php-format
+msgid "Moved %1$s posts to %2$s"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:630
+#, php-format
+msgid "Moved %s media item"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:632
+#, php-format
+msgid "Moved %s media items"
+msgstr ""
+
+#. translators: %s: number of pages
+#: includes/Classes/Services/TransStrings.php:634
+#, php-format
+msgid "Moved %s page"
+msgstr ""
+
+#. translators: %s: number of pages
+#: includes/Classes/Services/TransStrings.php:636
+#, php-format
+msgid "Moved %s pages"
+msgstr ""
+
+#. translators: %s: number of posts
+#: includes/Classes/Services/TransStrings.php:638
+#, php-format
+msgid "Moved %s post"
+msgstr ""
+
+#. translators: %s: number of posts
+#: includes/Classes/Services/TransStrings.php:640
+#, php-format
+msgid "Moved %s posts"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:642
+msgid "Name (A–Z, default)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:643
+msgid "Name (Z–A)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:644
+msgid "Name contains"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:645
+msgid "Narrow the library down to files no content references at all."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:646
+msgid "navigate"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:647
+msgid "Navigation"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:648
+msgid "Network error."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:649
+msgid "Network error. Please try again."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:650
+msgid "Never"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:651
+msgid "New folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:652
+msgid "New Folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:653
+msgid "New link expires"
+msgstr ""
+
+#. translators: %s: tag name
+#: includes/Classes/Services/TransStrings.php:655
+#, php-format
+msgid "New name for %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:656
+msgid "New smart folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:657
+msgid "New tag name"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:658
+msgid "New tag name…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:659
+msgid "Newer"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:660
+msgid "Newer operations changed the same files. Undoing this one also reverses them:"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:661
+msgid "Newest first"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:662
+msgid "Next"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:663
+msgid "Next Folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:664
+msgid "No folder matches that name."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:665
+msgid "No folders match your search."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:666
+msgid "No folders yet."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:667
+msgid "No image is sent anywhere until you press Generate, and the key is never returned to the browser once saved."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:668
+#: includes/views/public/gallery.php:123
+msgid "No images with this tag."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:669
+msgid "No key needed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:670
+msgid "No media folders yet."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:671
+msgid "No operations yet"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:672
+msgid "No rules"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:673
+msgid "No share link yet"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:674
+msgid "No smart folders yet — the first one starts below."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:675
+msgid "No smart folders yet."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:676
+msgid "No tag tabs yet — tag these images in the Media Library and they appear here."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:677
+msgid "No tags yet."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:678
+msgid "No tags yet. Create one below."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:679
+msgid "None (top level)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:680
+msgid "None of the plugins BivoMedia knows how to read from have folders for this content type."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:681
+msgid "Not found on this site."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:682
+msgid "Not included in your plan"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:683
+msgid "Not set up"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:684
+msgid "Not undone"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:685
+msgid "Not verified"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:686
+msgid "Nothing"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:687
+msgid "Nothing has been undone"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:688
+msgid "Nothing leaves without a click"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:689
+msgid "Nothing left to undo"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:690
+msgid "Older"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:691
+msgid "Oldest first"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:692
+msgid "One alt text on this page isn't saved. Leave it?"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:693
+msgid "Only administrators can use this screen."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:694
+msgid "Only the folder organization will be removed, and affected items will become uncategorized."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:695
+msgid "Only this folder will be removed, and items inside it will become uncategorized."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:696
+msgid "open"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:697
+msgid "Open"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:698
+msgid "Open AI configuration"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:699
+msgid "Open BivoMedia folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:700
+msgid "Open Media Library"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:701
+msgid "Open the same view from the sidebar in one click"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:702
+msgid "Operation undone"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:703
+msgid "or"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:704
+msgid "Orange"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:705
+msgid "Organize"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:706
+msgid "Organize pages into the same folder tree as your media."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:707
+msgid "Orphan filter"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:708
+msgid "Output language"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages
+#: includes/Classes/Services/TransStrings.php:710
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages, 3: number of images
+#: includes/Classes/Services/TransStrings.php:712
+#, php-format
+msgid "Page %1$s of %2$s (%3$s image)"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages, 3: number of images
+#: includes/Classes/Services/TransStrings.php:714
+#, php-format
+msgid "Page %1$s of %2$s (%3$s images)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:716
+msgid "Parent"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:717
+msgid "Parent folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:718
+msgid "Password"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:719
+msgid "Password protect"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:721
+#, php-format
+msgid "Password protect \"%s\""
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:722
+msgid "Password protect folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:723
+msgid "Password protected"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:724
+msgid "Password protected, unlocked"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:725
+msgid "Paste it into any post, page, or widget. The gallery stays in sync with the folder."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:726
+msgid "Paste your API key"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:727
+msgid "Pending"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:728
+msgid "People below this role don't see the Generate and Suggest buttons, and their requests are refused."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:729
+msgid "Per-file usage list"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:730
+msgid "Per-role folder access"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:731
+msgid "Permissions"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:732
+msgid "Pick a BivoMedia export (.json). Attachments are matched by their stored path first, then by filename, type and exact size — never by filename alone."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:733
+msgid "Pick a folder and upload everything inside it"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:734
+msgid "Pick a folder, tune the layout, then paste the shortcode into any post or page. The gallery stays in sync — add a file to the folder and it appears."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:735
+msgid "Pick a provider under BivoMedia → AI to generate alt text here."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:736
+msgid "Pink"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:738
+msgid "Pre-delete warnings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:739
+msgid "Preparing ZIP download..."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:740
+msgid "Preserve folder structure inside the archive"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:741
+msgid "Prev"
+msgstr ""
+
+#. translators: %s: import source, e.g. a plugin name
+#: includes/Classes/Services/TransStrings.php:743
+#, php-format
+msgid "Preview — %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:744
+msgid "Preview import"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/Classes/Services/TransStrings.php:746
+#, php-format
+msgid "Preview import from %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:747
+msgid "Preview import from backup file"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:748
+msgid "Previous Folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:749
+msgid "Provider"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:750
+msgid "Quick folder switch"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:751
+msgid "Quick Folder Switch"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:752
+msgid "Quick switch"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:753
+msgid "Quick switch (Cmd/Ctrl+K)"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:754
+msgid "Re-checks every file at the moment of deletion and keeps anything that has come back into use since the scan."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:755
+msgid "Ready"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:756
+msgid "Ready to preview."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:757
+msgid "Recent"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:758
+msgid "Recent folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:759
+msgid "Recent operations"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:760
+msgid "Red"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:761
+msgid "Refresh"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:762
+msgid "Refresh Folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:763
+msgid "Refreshing"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:764
+msgid "Refreshing folders..."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:765
+msgid "Regenerate link"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:766
+msgid "Remove"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:767
+msgid "Remove password"
+msgstr ""
+
+#. translators: %s: rule number
+#: includes/Classes/Services/TransStrings.php:769
+#, php-format
+msgid "Remove rule %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:770
+msgid "Remove saved key"
+msgstr ""
+
+#. translators: %s: number of history entries removed
+#: includes/Classes/Services/TransStrings.php:772
+#, php-format
+msgid "Removed %s entries"
+msgstr ""
+
+#. translators: %s: number of history entries removed
+#: includes/Classes/Services/TransStrings.php:774
+#, php-format
+msgid "Removed %s entry"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:775
+msgid "Rename"
+msgstr ""
+
+#. translators: %s: tag name
+#: includes/Classes/Services/TransStrings.php:777
+#, php-format
+msgid "Rename %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:778
+msgid "Rename failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:779
+msgid "Rename file"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:780
+msgid "Rename Selected Folder"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:782
+#, php-format
+msgid "Renamed %s media item"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:784
+#, php-format
+msgid "Renamed %s media items"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:785
+msgid "Renaming requires Pro. Files can still be replaced without it — a replacement that keeps the same name changes no URLs at all."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:786
+msgid "Replace file"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:787
+msgid "Replace with an AI suggestion"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:789
+#, php-format
+msgid "Replaced %s media item"
+msgstr ""
+
+#. translators: %s: number of media items
+#: includes/Classes/Services/TransStrings.php:791
+#, php-format
+msgid "Replaced %s media items"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:792
+msgid "Replacing…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:794
+msgid "Require a password before users can open locked folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:795
+msgid "Reset"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:796
+msgid "Reset all settings to their default values? This cannot be undone."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:797
+msgid "Reset settings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:798
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:799
+msgid "Resize folders sidebar"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:800
+msgid "Restore from a backup file"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:801
+msgid "Retry"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:802
+msgid "Reuse matching folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:803
+msgid "Reuse proven organization patterns"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:804
+msgid "Root"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:805
+msgid "Root level"
+msgstr ""
+
+#. translators: %s: rule number
+#: includes/Classes/Services/TransStrings.php:807
+#, php-format
+msgid "Rule %s type"
+msgstr ""
+
+#. translators: %s: rule number
+#: includes/Classes/Services/TransStrings.php:809
+#, php-format
+msgid "Rule %s value"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:810
+msgid "Rules"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:811
+msgid "Runs in batches and saves as it goes, so a hundred-thousand-file library survives a closed tab. Every result stays available to review later."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:812
+msgid "Safe delete guard"
+msgstr ""
+
+#. translators: %s: the site's language, such as "German (de_DE)"
+#: includes/Classes/Services/TransStrings.php:814
+#, php-format
+msgid "Same as the site: %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:815
+msgid "Same folder sidebar, plus a folder column and filter."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:816
+msgid "Save"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:817
+msgid "Save AI Settings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:818
+msgid "Save all modified"
+msgstr ""
+
+#. translators: %s: image file name
+#: includes/Classes/Services/TransStrings.php:820
+#, php-format
+msgid "Save alt text for %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:821
+msgid "Save any filter as a view"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:822
+msgid "Save changes"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:823
+msgid "Save folder name"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:824
+msgid "Save settings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:825
+msgid "Save time when sharing or backing up media sets"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:826
+msgid "Saved"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:827
+msgid "Saved — type to replace"
+msgstr ""
+
+#. translators: 1: saved, 2: attempted, 3: not saved
+#: includes/Classes/Services/TransStrings.php:829
+#, php-format
+msgid "Saved %1$s of %2$s; %3$s could not be saved — you may not have permission to edit them."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:830
+msgid "Saved searches require Pro. Leaving this on means the Media Library sidebar shows an upgrade prompt where they would be listed."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:831
+msgid "Saving is off until they load, so these defaults can't overwrite what's stored."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:832
+msgid "Saving…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:833
+msgid "Scan for unused, duplicate, oversized, and loose files before deleting."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:834
+msgid "Scan the library and the uploads folder, and delete what is left over without guessing."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:835
+msgid "Scans content, custom fields, page-builder layouts, term meta, and options to find files nothing references anymore."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:836
+msgid "Scans you can walk away from"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:837
+msgid "Screen readers and search engines have nothing to go on for these images."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:838
+msgid "Search by name or path"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:839
+msgid "Search folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:840
+msgid "Search folders or paths…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:841
+msgid "See every place a file appears before you replace, move, or delete it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:842
+msgid "See every post and page that references a file."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:843
+msgid "See folders with the most media first"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:844
+msgid "See pricing"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:845
+msgid "See what's in Pro"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:846
+msgid "Select all"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:847
+msgid "Select content types"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:848
+msgid "Select folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:849
+msgid "Select the AI service you want to use."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:850
+msgid "Set up AI in Settings → Connectors"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:851
+msgid "Settings"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:852
+msgid "Settings reset to defaults"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:853
+msgid "Settings saved"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:855
+#, php-format
+msgid "Share \"%s\""
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:856
+msgid "Share folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:857
+msgid "Share folders with others"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:858
+msgid "Share link"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:859
+msgid "Share link copied to clipboard."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:860
+msgid "Share link is ready."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:861
+msgid "Share of media files that are in a folder"
+msgstr ""
+
+#. translators: %s: user name
+#: includes/Classes/Services/TransStrings.php:863
+#, php-format
+msgid "Shared by %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:864
+msgid "Sharing stopped"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:865
+msgid "Shortcode copied"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:866
+msgid "Show folder IDs"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:867
+msgid "Show folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:868
+msgid "Show Shortcuts"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:869
+msgid "Showing last known numbers"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:870
+msgid "Shows tag chips and the tag manager in the Media Library sidebar. Turning this off hides them and stops tag filters from being applied — your tags themselves are kept."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:871
+msgid "Shows the folder tree inside the “Select or Upload Media” dialog that opens from the block and post editors. Turning this off leaves the Media Library page untouched — only the picker goes back to WordPress' default layout."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:872
+msgid "Sidebar"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:874
+msgid "Smart folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:875
+msgid "Smart folders are a Pro feature"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:876
+msgid "Some folders could not be deleted"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:877
+msgid "Sort folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:878
+msgid "Sort folders by media count"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:879
+msgid "Sort:"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:880
+msgid "Start import"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:881
+msgid "Status"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:882
+msgid "Stop sharing"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:884
+#, php-format
+msgid "Stop sharing “%s”? Anyone with the link loses access straight away."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:885
+msgid "Stop sharing or regenerate links whenever needed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:886
+msgid "Stopping…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:887
+msgid "Stored on this site and never sent back to the browser, so this field stays empty even once a key is saved."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:888
+msgid "Subfolders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:889
+msgid "Subfolders are recreated as media folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:890
+msgid "Suggest alt text with AI"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:891
+msgid "Suggestions land in the field — read them, then save."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:892
+msgid "Suggestions land in the field for review — nothing saves itself"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:893
+msgid "Switch to All to see the full history."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:894
+msgid "Tag"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:895
+msgid "Tag media independently of the folder it lives in"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:896
+msgid "Tag tabs"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:897
+msgid "Tag tabs need tagging switched on in Settings."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:898
+msgid "Tag to assign or remove"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:899
+msgid "Tag your media"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:900
+msgid "Tagging requires Pro. Leaving this on means the Media Library sidebar shows an upgrade prompt where the tag list would be; any tags already created stay in the database untouched."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:901
+msgid "Tags"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:902
+msgid "Tags are a Pro feature"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:903
+msgid "Tags on the images become filter tabs, so one gallery can carry several sets."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:904
+msgid "That did not work."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:905
+msgid "That folder has no files to upload."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:906
+msgid "The language AI writes alt text and suggested titles in. File names stay in plain letters."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:907
+msgid "The link was shown once when it was created. Regenerate to get a new one; the old link stops working."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:908
+msgid "The media itself is not touched."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:909
+msgid "The most AI requests the whole site can make in 24 hours, on top of each person's own limit. 0 means no daily limit."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:910
+msgid "The request could not be completed."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:911
+msgid "The saved key is removed when you save."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:912
+msgid "The server did not answer with an upload."
+msgstr ""
+
+#. translators: %s: HTTP status code
+#: includes/Classes/Services/TransStrings.php:914
+#, php-format
+msgid "The server returned an error (%s)."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:915
+msgid "The server sent an unexpected response."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:916
+msgid "The service that reads your images, and which of its models does it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:917
+msgid "The upload could not be sent."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:918
+msgid "They still show in the library, but nobody will find them by browsing folders."
+msgstr ""
+
+#. translators: 1: the file's size, 2: the largest upload this site accepts, e.g. "9.1 MB" and "2 MB"
+#: includes/Classes/Services/TransStrings.php:920
+#, php-format
+msgid "This file is %1$s, but this site accepts uploads of up to %2$s. Ask your host to raise the upload limit, then try again."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:921
+msgid "this folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:922
+msgid "This folder has no images"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:923
+msgid "This folder is no longer shared."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:924
+msgid "This folder is password protected. Enter the password to view its media."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:925
+msgid "This folder is shared"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:926
+msgid "This provider uses the credentials WordPress itself holds, so BivoMedia never stores a key. Set the site up once and every plugin using the WordPress AI Client shares it."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:927
+msgid "This puts everything back the way it was before this operation."
+msgstr ""
+
+#. translators: %s: number of history entries
+#: includes/Classes/Services/TransStrings.php:929
+#, php-format
+msgid "This removes %s entries in this view from the history."
+msgstr ""
+
+#. translators: %s: number of history entries
+#: includes/Classes/Services/TransStrings.php:931
+#, php-format
+msgid "This removes %s entry from the history."
+msgstr ""
+
+#. translators: %s: number of history entries
+#: includes/Classes/Services/TransStrings.php:933
+#, php-format
+msgid "This removes %s entry in this view from the history."
+msgstr ""
+
+#. translators: %s: number of history entries
+#: includes/Classes/Services/TransStrings.php:935
+#, php-format
+msgid "This removes all %s entries from the history."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:936
+msgid "This screen couldn't read your library numbers. Your files and folders are unaffected — everything below still works."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:937
+msgid "Thumbnail"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:938
+msgid "To keep it, undo it first."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:939
+msgid "To keep them, undo them first, newest first."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:940
+msgid "Toggle order"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:941
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:942
+msgid "Try again"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:943
+msgid "Turn a folder into a shortcode gallery for any post or page."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:944
+msgid "Turn on"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:946
+msgid "Undo"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:947
+msgid "Undo anyway"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:948
+msgid "Undo failed"
+msgstr ""
+
+#. translators: %s: operation, e.g. "Moved 3 media items"
+#: includes/Classes/Services/TransStrings.php:950
+#, php-format
+msgid "Undo: %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:951
+msgid "Undone"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/Classes/Services/TransStrings.php:953
+#, php-format
+msgid "Undone %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:954
+msgid "Unknown file"
+msgstr ""
+
+#. translators: %s: folder name
+#: includes/Classes/Services/TransStrings.php:956
+#, php-format
+msgid "Unlock \"%s\""
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:957
+msgid "Unlock BivoMedia Pro"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:958
+msgid "Unlock failed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:959
+msgid "Unlock folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:960
+msgid "Unlock this folder in the Media Library first."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:961
+msgid "Unlocking…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:962
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:963
+msgid "Unselect folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:964
+msgid "Unused file detection"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:965
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:966
+msgid "Upgrade to Pro for smart folders: views built from rules — file type, size, date, folder — that stay current as the library changes."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:967
+msgid "Upgrade to Pro to copy a folder structure and reuse it for campaigns, collections, or repeated media workflows."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:968
+msgid "Upgrade to Pro to drop a folder from your computer into the library and keep its structure — subfolders and all."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:969
+msgid "Upgrade to Pro to easily share folders with others for quick access and collaboration."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:970
+msgid "Upgrade to Pro to export a full folder, including its media files, as a clean ZIP archive."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:971
+msgid "Upgrade to Pro to generate alt text from the picture itself — with your own OpenAI, Anthropic or Gemini key, or WordPress's built-in AI."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:972
+msgid "Upgrade to Pro to label media across folders and filter the library down to exactly the set you need."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:973
+msgid "Upgrade to Pro to quickly find your fullest or emptiest folders without manually checking each one."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:974
+msgid "Upgrade to Pro to unlock advanced BivoMedia workflows."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:975
+msgid "Upload a few files, then drag them into folders from the sidebar on the Media Library screen."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:976
+msgid "Upload failed."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:977
+msgid "Upload files"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:978
+msgid "Upload files here, or open All Media and drag files onto this folder in the sidebar."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:979
+msgid "Upload folder…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:980
+msgid "Upload media"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:981
+msgid "Upload progress"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:982
+msgid "Upload to folder"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:983
+msgid "Upload to folder picker"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:984
+msgid "Upload whole folders"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:985
+msgid "Uploading…"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:986
+msgid "Usage"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:987
+msgid "Usage column in the library"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:988
+msgid "Usage limits"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:989
+msgid "Usage tracker"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:990
+msgid "Use folders with"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:991
+msgid "Use SEO focus keyphrase"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:992
+msgid "Use WooCommerce product names"
+msgstr ""
+
+#. translators: %s: number of AI requests made in the current 24-hour window
+#: includes/Classes/Services/TransStrings.php:994
+#, php-format
+msgid "Used so far: %s"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:995
+msgid "Verified"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:996
+msgid "Video"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:997
+msgid "Violet"
+msgstr ""
+
+#. translators: %s: feature name, e.g. "Media Cleanup"
+#: includes/Classes/Services/TransStrings.php:999
+#, php-format
+msgid "What %s does"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1000
+msgid "What happens to your folders when the plugin is deleted."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1001
+msgid "When an image is attached to a post, AI is told that post's focus keyphrase from Yoast SEO, Rank Math, All in One SEO, SEOPress or SmartCrawl, and uses it only where it describes the picture."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1002
+msgid "When BivoMedia is deleted, its folders, tags, history, settings and the originals kept by Replace File are removed for good. Your media files are not touched. This takes effect when you save."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1003
+msgid "Where each content type opens by default. Each type has its own folders, so a picker only lists that type's. This only sets the starting view — existing items aren't moved."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1004
+msgid "Where to work"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1005
+msgid "Where your library stands, and what still needs organizing."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1006
+msgid "Which AI service BivoMedia uses to write alt text, and the account it bills. Nothing is sent anywhere until you press Generate in the bulk alt text editor."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1007
+msgid "Which content types use folders, and where each one starts."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1008
+msgid "Which field folder views are sorted by until changed manually."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1009
+msgid "Who can use AI"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1010
+msgid "WordPress AI, OpenAI, Anthropic Claude, or Google Gemini. The provider bills you directly — BivoMedia takes no cut and adds no quota."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1011
+msgid "WordPress default model"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1012
+msgid "WordPress picks the model from whatever provider the site is connected to."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1013
+msgid "WordPress's uploader is not available on this screen."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1014
+msgid "Write alt text with AI"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1015
+msgid "Yellow"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1016
+msgid "You don't have access to this screen"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1017
+msgid "You have unsaved changes. Leave without saving?"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1018
+msgid "You have unsaved settings changes. Leave without saving?"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1019
+msgid "Your access to this screen was removed"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1020
+msgid "Your files will not be deleted."
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1021
+msgid "Your media library is empty"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1022
+msgid "Your provider, your key"
+msgstr ""
+
+#: includes/Classes/Services/TransStrings.php:1023
+msgid "Your session has expired. Reload the page and try again."
+msgstr ""
+
+#: includes/views/public/gallery.php:27
+msgid "Filter gallery"
+msgstr ""
+
+#. translators: 1: number of images, 2: tag name
+#: includes/views/public/gallery.php:43
+#, php-format
+msgid "%1$s image in %2$s"
+msgid_plural "%1$s images in %2$s"
+msgstr[0] ""
+msgstr[1] ""

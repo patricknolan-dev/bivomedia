@@ -1,0 +1,100 @@
+// Both bars are pinned siblings of the scroll region. They used to rely on
+// margin-top:auto inside the panel's own scroller, which meant a long folder
+// list pushed "N selected → Move to folder" below the fold.
+#bivomedia-ml-sidebar .bivomedia-ml-bulk-bar {
+    flex: 0 0 auto;
+    background: var(--bivomedia-ml-primary-soft);
+    border-top: 1px solid var(--bivomedia-ml-border-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulkbar {
+    flex: 0 0 auto;
+    padding: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3);
+    border-top: 1px solid var(--bivomedia-ml-border-soft);
+    background: var(--bivomedia-ml-panel);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulkbar.active {
+    background: var(--bivomedia-ml-primary-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bivomedia-ml-space-2);
+    width: 100%;
+    min-height: 30px;
+    margin: 0;
+    padding: 0 var(--bivomedia-ml-space-3);
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-toggle .bivomedia-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--bivomedia-ml-primary);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--bivomedia-ml-space-2);
+    margin-top: var(--bivomedia-ml-space-2);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-count {
+    flex: 1 1 100%;
+    color: var(--bivomedia-ml-primary);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-link,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-danger {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-muted);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-danger {
+    border-color: color-mix(in srgb, var(--bivomedia-ml-danger) 22%, transparent);
+    color: var(--bivomedia-ml-danger);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-link:disabled,
+#bivomedia-ml-sidebar .bivomedia-ml-folder-bulk-danger:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-bulk-info {
+    color: var(--bivomedia-ml-primary);
+    font-weight: 650;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-bulk-select {
+    border-color: var(--bivomedia-ml-border);
+    border-radius: var(--bivomedia-ml-radius-sm);
+    color: var(--bivomedia-ml-text);
+    // Outranks core's .wp-core-ui select, whose 14px text is cut off here.
+    font-size: 12px;
+    padding-inline: 8px 22px;
+}

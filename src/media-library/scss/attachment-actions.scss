@@ -1,0 +1,53 @@
+/**
+ * The Replace File control, rendered inside WordPress's own attachment editor.
+ *
+ * It borrows core's `.button` and input chrome rather than introducing the
+ * plugin's accent into a screen BivoMedia does not own. The only colour here
+ * is the error.
+ */
+
+.bivomedia-replace {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.bivomedia-replace input[type="file"] {
+    max-width: 100%;
+    font-size: 12px;
+}
+
+.bivomedia-replace__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bivomedia-replace__keep-name-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #50575e;
+}
+
+.bivomedia-replace__status {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #50575e;
+    // Filenames are long and unbreakable; let one wrap rather than widen the
+    // whole sidebar.
+    overflow-wrap: anywhere;
+}
+
+.bivomedia-replace__status.is-error {
+    color: #b32d2e;
+}
+
+.bivomedia-replace.is-busy {
+    opacity: 0.7;
+}

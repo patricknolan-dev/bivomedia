@@ -1,0 +1,301 @@
+// Gallery page: the live preview and its shortcode bar; loaded by GalleryPreview.vue.
+
+.bivomedia-gallery-preview {
+    .bivomedia-gallery-preview-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bivomedia-gallery-preview-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        h3 {
+            margin: 0;
+            // Ink heading, matching the shared panel-title in scss/_panel.scss. The
+            // indigo-soft icon chip beside it carries the brand cue instead.
+            font-size: 14px;
+            color: var(--bivomedia-admin-text);
+            font-weight: 700;
+        }
+    }
+
+    .bivomedia-gallery-preview-tally {
+        padding-inline-start: 2px;
+        font-size: 12px;
+        color: var(--bivomedia-admin-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    // ── Toolbar ──────────────────────────────────────────────────────────
+    // One control strip rather than a row of unlabelled selects: the folder
+    // picker leads and grows, the display controls sit at their natural width.
+    .bivomedia-gallery-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 14px 16px;
+        background: var(--bivomedia-admin-panel-soft);
+        border: 1px solid var(--bivomedia-admin-border-soft);
+        border-radius: 10px;
+    }
+
+    .bivomedia-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+
+        .bivomedia-field__control {
+            width: 132px;
+        }
+    }
+
+    .bivomedia-field--folder {
+        flex: 1 1 260px;
+
+        .bivomedia-field__control {
+            width: 100%;
+            max-width: 420px;
+        }
+    }
+
+    .bivomedia-field--switch {
+        gap: 8px;
+        padding-bottom: 6px;
+    }
+
+    .bivomedia-field__label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--bivomedia-admin-muted);
+        line-height: 1.2;
+    }
+
+    // ── Preview canvas ───────────────────────────────────────────────────
+    .bivomedia-gallery-preview-area {
+        min-height: 240px;
+        background: var(--bivomedia-admin-panel-soft);
+        border: 1px solid var(--bivomedia-admin-border-soft);
+        border-radius: 10px;
+        padding: 16px;
+    }
+
+    .bivomedia-gallery-preview-area.is-empty {
+        display: grid;
+        place-items: center;
+    }
+
+    .bivomedia-preview-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+
+    .bivomedia-preview-filters__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border: 1px solid var(--bivomedia-admin-border);
+        border-radius: 999px;
+        background: var(--bivomedia-admin-panel);
+        color: var(--bivomedia-admin-text);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    border-color var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+        &:hover {
+            border-color: var(--bivomedia-admin-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--bivomedia-admin-primary);
+            outline-offset: 2px;
+        }
+
+        &.is-active {
+            background: var(--bivomedia-admin-primary);
+            border-color: var(--bivomedia-admin-primary);
+            color: var(--bivomedia-admin-on-primary);
+
+            .bivomedia-preview-filters__count {
+                color: color-mix(in srgb, var(--bivomedia-admin-panel) 78%, transparent);
+            }
+        }
+    }
+
+    .bivomedia-preview-filters__count {
+        color: var(--bivomedia-admin-muted);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .bivomedia-gallery-preview-item {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--bivomedia-admin-border-soft);
+
+        &.is-masonry {
+            break-inside: avoid;
+            margin-bottom: 10px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .bivomedia-grid-img {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+    }
+
+    .bivomedia-gallery-preview-caption {
+        padding: 6px 8px;
+        font-size: 12px;
+        color: var(--bivomedia-admin-muted);
+        text-align: center;
+    }
+
+    .bivomedia-gallery-preview-skeleton {
+        display: block;
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+        background: linear-gradient(
+            90deg,
+            var(--bivomedia-admin-border-soft) 0%,
+            #f2f5f9 50%,
+            var(--bivomedia-admin-border-soft) 100%
+        );
+        background-size: 200% 100%;
+        animation: bivomedia-preview-shimmer 1.4s linear infinite;
+    }
+
+    @keyframes bivomedia-preview-shimmer {
+        to { background-position: -200% 0; }
+    }
+
+    .bivomedia-gallery-preview-state {
+        max-width: 44ch;
+        padding: 24px 8px;
+        text-align: center;
+    }
+
+    .bivomedia-gallery-preview-state__icon {
+        font-size: 30px;
+        color: var(--bivomedia-admin-empty-icon);
+    }
+
+    .bivomedia-gallery-preview-state__title {
+        margin: 10px 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--bivomedia-admin-text);
+    }
+
+    .bivomedia-gallery-preview-state__hint {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--bivomedia-admin-muted);
+    }
+
+    .bivomedia-gallery-preview-note {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: var(--bivomedia-admin-muted);
+    }
+
+    // ── Shortcode ────────────────────────────────────────────────────────
+    // Lives in the panel header: it is the thing you leave this screen with, so
+    // it should not be at the bottom of a preview that can run long.
+    .bivomedia-gallery-shortcode {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .bivomedia-gallery-shortcode__code {
+        max-width: 340px;
+        overflow: hidden;
+        padding: 5px 10px;
+        border: 1px solid var(--bivomedia-admin-border-soft);
+        border-radius: 6px;
+        background: var(--bivomedia-admin-panel-soft);
+        color: var(--bivomedia-admin-text);
+        font-size: 12px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .bivomedia-gallery-shortcode__icon {
+        margin-inline-end: 4px;
+    }
+
+    @media (max-width: 720px) {
+        .bivomedia-gallery-shortcode__code {
+            max-width: 180px;
+        }
+    }
+}
+
+// Folder picker options: real indentation, colour, and a count, so the tree
+// reads as a tree instead of a flat list of names.
+.bivomedia-folder-popper {
+    .bivomedia-folder-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .bivomedia-folder-option__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        flex: none;
+    }
+
+    .bivomedia-folder-option__name {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .bivomedia-folder-option__count {
+        font-size: 11px;
+        color: var(--bivomedia-admin-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .bivomedia-folder-option__empty {
+        margin: 0;
+        padding: 14px 20px;
+        font-size: 13px;
+        color: var(--bivomedia-admin-muted);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-gallery-preview .bivomedia-gallery-preview-skeleton {
+        animation: none;
+    }
+}

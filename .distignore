@@ -1,0 +1,27 @@
+# Excluded from the release archive (wp dist-archive / build tooling).
+# Everything here is development-only and would otherwise be world-readable
+# under /wp-content/plugins/bivomedia/.
+.claude
+.codex
+.cursor
+.impeccable
+.playwright-mcp
+.git
+.gitignore
+.distignore
+.DS_Store
+node_modules
+src
+builds
+svn
+package.json
+package-lock.json
+vite.config.js
+# Loads scripts from the Vite dev server; Assets::isDev() is false without it.
+includes/Classes/Core/DevServer.php
+*.md
+audit_todo.md
+docs
+dev-works
+phpcs.xml.dist
+build.sh

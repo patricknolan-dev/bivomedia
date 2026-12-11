@@ -1,0 +1,38 @@
+// RTL
+
+/* Placement uses logical properties throughout, so it mirrors on its own. What
+   is left is what they cannot express: glyphs that point along the inline
+   axis, horizontal shadow offsets and slide transforms. */
+
+html[dir="rtl"] .bivomedia-icon-mirror-rtl {
+    transform: scaleX(-1);
+}
+
+/* The caret points to the inline end when collapsed and down when expanded. */
+html[dir="rtl"] .bivomedia-ml-folder-toggle {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bivomedia-ml-folder-toggle.expanded {
+    transform: scaleX(-1) rotate(90deg);
+}
+
+html[dir="rtl"] #bivomedia-ml-sidebar {
+    box-shadow: -8px 0 22px color-mix(in srgb, var(--bivomedia-ml-text) 5%, transparent);
+}
+
+@media (max-width: 960px) {
+    // !important: as in _responsive.scss, the drawer drops the panel shadow.
+    html[dir="rtl"] #bivomedia-ml-sidebar {
+        box-shadow: none !important;
+    }
+
+    html[dir="rtl"] #bivomedia-ml-sidebar .bivomedia-ml-sidebar-inner {
+        transform: translateX(104%);
+    }
+
+    html[dir="rtl"] #bivomedia-ml-sidebar.bivomedia-ml-mobile-open .bivomedia-ml-sidebar-inner {
+        transform: translateX(0);
+        box-shadow: -14px 0 34px color-mix(in srgb, var(--bivomedia-ml-text) 18%, transparent);
+    }
+}

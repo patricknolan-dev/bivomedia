@@ -1,0 +1,149 @@
+// App frame: box sizing and the Element Plus overrides, scoped to #bivomedia_app.
+
+#bivomedia_app {
+    color: var(--bivomedia-admin-text);
+
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    .el-card {
+        border-color: var(--bivomedia-admin-border-soft);
+        border-radius: 7px;
+        box-shadow: var(--bivomedia-admin-shadow-soft);
+    }
+
+    .el-card__header {
+        padding: 12px 16px;
+        border-bottom-color: var(--bivomedia-admin-border-soft);
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--bivomedia-admin-text);
+    }
+
+    .el-card__body {
+        padding: 16px;
+    }
+
+    .el-button {
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    .el-button.is-text {
+        padding-inline-start: 9px;
+        padding-inline-end: 9px;
+    }
+
+    .el-button--primary {
+        --el-button-bg-color: var(--bivomedia-admin-primary);
+        --el-button-border-color: var(--bivomedia-admin-primary);
+        --el-button-hover-bg-color: var(--bivomedia-admin-primary-strong);
+        --el-button-hover-border-color: var(--bivomedia-admin-primary-strong);
+        box-shadow: var(--bivomedia-admin-primary-glow);
+        transition: box-shadow var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                    background-color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+    }
+
+    .el-button--primary:hover,
+    .el-button--primary:focus {
+        box-shadow: var(--bivomedia-admin-primary-lift);
+    }
+
+    // Element Plus's disabled primary is white on a pale tint (2.3:1).
+    .el-button--primary.is-disabled,
+    .el-button--primary.is-disabled:hover,
+    .el-button--primary.is-disabled:focus {
+        background: var(--bivomedia-admin-border-soft);
+        border-color: var(--bivomedia-admin-border-soft);
+        color: var(--bivomedia-admin-muted);
+        box-shadow: none;
+    }
+
+    // Selected values in a multi-select ship as low-contrast gray-on-gray chips.
+    .el-select__wrapper .el-tag {
+        background: var(--bivomedia-admin-primary-soft);
+        border-color: transparent;
+        color: var(--bivomedia-admin-text);
+        font-weight: 600;
+
+        .el-tag__close {
+            color: var(--bivomedia-admin-muted);
+        }
+
+        .el-tag__close:hover {
+            background: var(--bivomedia-admin-primary);
+            color: var(--bivomedia-admin-on-primary);
+        }
+    }
+
+    // Switch colors live on .el-switch, not :root. The default off track is 1.3:1.
+    .el-switch {
+        --el-switch-off-color: var(--bivomedia-admin-control-off);
+    }
+
+    // A switch that arms something irreversible.
+    .el-switch.bivomedia-switch--danger {
+        --el-switch-on-color: var(--bivomedia-admin-danger);
+    }
+
+    .el-input__wrapper,
+    .el-select__wrapper,
+    .el-textarea__inner {
+        border-radius: 6px;
+        box-shadow: 0 0 0 1px var(--bivomedia-admin-border) inset;
+    }
+
+    .el-input__wrapper.is-focus,
+    .el-select__wrapper.is-focused {
+        box-shadow: 0 0 0 1px var(--bivomedia-admin-primary) inset;
+    }
+
+    // wp-admin's forms.css draws a second ring on EP's inner <input>. The id
+    // outranks `input[type="text"]`; colour, not width, keeps EP's metrics.
+    .el-input__inner,
+    .el-select__input,
+    .el-textarea__inner,
+    .el-input__inner:focus,
+    .el-select__input:focus,
+    .el-textarea__inner:focus {
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+        outline: none;
+    }
+
+    .el-tabs__nav-wrap::after {
+        height: 1px;
+        background-color: var(--bivomedia-admin-border-soft);
+    }
+
+    .el-tabs__item {
+        gap: 6px;
+        color: var(--bivomedia-admin-muted);
+        font-weight: 600;
+    }
+
+    .el-tabs__item.is-active {
+        color: var(--bivomedia-admin-primary);
+    }
+
+    .el-tabs__active-bar {
+        background-color: var(--bivomedia-admin-primary);
+    }
+
+    .el-table {
+        --el-table-border-color: var(--bivomedia-admin-border-soft);
+        --el-table-header-bg-color: var(--bivomedia-admin-table-head);
+        border-radius: 7px;
+        overflow: hidden;
+    }
+
+    .el-dialog,
+    .el-drawer {
+        border-radius: 8px;
+    }
+}

@@ -1,0 +1,115 @@
+// Responsive
+
+// !important in this file: layout.js sets the sidebar's width inline, and
+// the theme/ layer (loaded later) gives it a panel look the off-canvas
+// drawer must drop.
+@media (max-width: 960px) {
+    #bivomedia-ml-sidebar {
+        top: 32px;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+        width: 100vw !important;
+        max-width: none;
+        background: transparent !important;
+        border-inline-end: 0 !important;
+        box-shadow: none !important;
+        pointer-events: none;
+        z-index: var(--bivomedia-ml-z-drawer);
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-sidebar-inner {
+        width: min(86vw, 320px) !important;
+        max-width: 320px;
+        height: 100%;
+        background: var(--bivomedia-ml-panel);
+        border-inline-end: 1px solid var(--bivomedia-ml-border);
+        box-shadow: none;
+        pointer-events: auto;
+        transform: translateX(-104%);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    #bivomedia-ml-sidebar.bivomedia-ml-mobile-open .bivomedia-ml-sidebar-inner {
+        transform: translateX(0);
+        box-shadow: 14px 0 34px color-mix(in srgb, var(--bivomedia-ml-text) 18%, transparent);
+    }
+
+    .bivomedia-ml-resize-handle {
+        display: none;
+    }
+
+    .bivomedia-ml-sidebar-wrap {
+        width: 100% !important;
+        max-width: none;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-folder {
+        min-height: 44px;
+        padding-top: var(--bivomedia-ml-space-2);
+        padding-bottom: var(--bivomedia-ml-space-2);
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-utility-btn,
+    #bivomedia-ml-sidebar .bivomedia-ml-sort-trigger,
+    #bivomedia-ml-sidebar .bivomedia-ml-brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-group-header {
+        min-height: 40px;
+    }
+
+    .bivomedia-ml-mobile-trigger {
+        position: fixed;
+        inset-inline-start: 12px;
+        bottom: 18px;
+        z-index: var(--bivomedia-ml-z-mobile-trigger);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 0 13px;
+        border: 1px solid color-mix(in srgb, var(--bivomedia-ml-primary) 18%, transparent);
+        border-radius: 999px;
+        background: var(--bivomedia-ml-primary);
+        color: var(--bivomedia-ml-on-primary);
+        box-shadow: 0 12px 28px color-mix(in srgb, var(--bivomedia-ml-primary) 28%, transparent);
+        font-size: 12px;
+        font-weight: 750;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    .bivomedia-ml-mobile-trigger .bivomedia-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    body.bivomedia-ml-mobile-sidebar-open::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: var(--bivomedia-ml-z-drawer-scrim);
+        background: color-mix(in srgb, var(--bivomedia-ml-text) 28%, transparent);
+        backdrop-filter: blur(1px);
+    }
+}
+
+@media (max-width: 782px) {
+    /* WP admin bar is 46px on mobile */
+    #bivomedia-ml-sidebar {
+        top: 46px;
+        width: 100vw !important;
+    }
+
+    #bivomedia-ml-sidebar .bivomedia-ml-sidebar-inner {
+        width: min(90vw, 310px) !important;
+    }
+
+    .bivomedia-ml-mobile-trigger {
+        inset-inline-end: 12px;
+        inset-inline-start: auto;
+        bottom: 14px;
+    }
+}

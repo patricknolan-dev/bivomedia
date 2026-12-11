@@ -1,0 +1,38 @@
+// Empty-folder panel (injected under the breadcrumb, grid mode)
+
+.bivomedia-ml-folder-empty-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 12px 0 0;
+    text-align: center;
+}
+
+.bivomedia-ml-folder-empty-panel p {
+    margin: 0;
+}
+
+.bivomedia-ml-folder-empty-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.bivomedia-ml-folder-empty-chip,
+.bivomedia-ml-folder-empty-upload.button {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.bivomedia-ml-folder-empty-chip .dashicons,
+.bivomedia-ml-folder-empty-upload .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+// The panel says it better; WP's line would repeat it under the panel.
+.bivomedia-ml-folder-empty .attachments-browser .no-media {
+    display: none;
+}

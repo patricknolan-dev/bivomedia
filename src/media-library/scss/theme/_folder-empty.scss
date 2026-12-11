@@ -1,0 +1,75 @@
+// Empty-folder panel under the breadcrumb.
+
+.bivomedia-ml-folder-empty-panel {
+    gap: var(--bivomedia-ml-space-3);
+    padding: 40px var(--bivomedia-ml-space-5);
+    border: 1px dashed var(--bivomedia-ml-border);
+    border-radius: var(--bivomedia-ml-radius-md);
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+}
+
+.bivomedia-ml-folder-empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.bivomedia-ml-folder-empty-text {
+    max-width: 460px;
+    color: var(--bivomedia-ml-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bivomedia-ml-folder-empty-chips {
+    gap: var(--bivomedia-ml-space-2);
+    max-width: 640px;
+}
+
+.bivomedia-ml-folder-empty-chip {
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 6px 0 10px;
+    border: 1px solid var(--bivomedia-ml-border);
+    border-radius: 999px;
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bivomedia-ml-folder-empty-chip:hover {
+    border-color: var(--bivomedia-ml-primary);
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+}
+
+.bivomedia-ml-folder-empty-chip:focus-visible,
+.bivomedia-ml-folder-empty-upload.button:focus-visible {
+    outline: none;
+    box-shadow: var(--bivomedia-ml-focus-ring);
+}
+
+.bivomedia-ml-folder-empty-count {
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    // Same pill as the tree's counts: 4.5:1 for 10px text.
+    background: color-mix(in srgb, var(--bivomedia-ml-text) 6%, transparent);
+    color: var(--bivomedia-ml-text-soft);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.bivomedia-ml-folder-empty-upload.button {
+    gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bivomedia-ml-folder-empty-chip {
+        transition: none;
+    }
+}

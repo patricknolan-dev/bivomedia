@@ -1,0 +1,46 @@
+// Pro upgrade pages (Cleanup / Usage / Permissions when unlicensed). These are
+// workspace screens the user landed on expecting a tool, not landing pages —
+// so they explain the specific feature they're standing in front of.
+
+.bivomedia-pro-upgrade-page {
+    .bivomedia-pro-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bivomedia-pro-upgrade-panel {
+        max-width: 860px;
+    }
+}
+
+// Header CTA — primary indigo button with the sidebar glow.
+.bivomedia-pro-upgrade-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 9px 18px;
+    color: var(--bivomedia-admin-on-primary);
+    background: var(--bivomedia-admin-primary);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--bivomedia-admin-primary-glow);
+    transition: box-shadow var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+                background-color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+
+    &:hover,
+    &:focus {
+        color: var(--bivomedia-admin-on-primary);
+        background: var(--bivomedia-admin-primary-strong);
+        box-shadow: var(--bivomedia-admin-primary-lift);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--bivomedia-admin-focus-ring);
+    }
+}

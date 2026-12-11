@@ -1,0 +1,181 @@
+// Group headers, the Folders bar, utility buttons and the sort trigger.
+
+// The tree's own header. It sits directly above the folders it names (Smart
+// Views and Tags scroll past above it) and sticks to the top of the scroller,
+// so the sort control stays reachable however far down the tree you are.
+#bivomedia-ml-sidebar .bivomedia-ml-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: var(--bivomedia-ml-z-sticky);
+    flex: 0 0 auto;
+    gap: var(--bivomedia-ml-space-2);
+    min-height: 36px;
+    padding: var(--bivomedia-ml-space-2) var(--bivomedia-ml-space-3) var(--bivomedia-ml-space-1);
+    background: var(--bivomedia-ml-panel);
+    /* A hairline rather than a border: it separates the header from the rows
+       scrolling under it without adding to the sticky bar's height. */
+    box-shadow: 0 1px 0 var(--bivomedia-ml-border-soft);
+}
+
+// Group header + its trailing action (Tags → Manage) on one row.
+#bivomedia-ml-sidebar .bivomedia-ml-group-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bivomedia-ml-space-1);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-group-row .bivomedia-ml-group-header {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+// One header treatment for all three sidebar groups — Smart Views, Tags, and
+// Folders. Smart Views used to be an uppercase tracked eyebrow while the other
+// two were sentence case; three siblings, three type treatments.
+#bivomedia-ml-sidebar .bivomedia-ml-group-header {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    gap: var(--bivomedia-ml-space-1);
+    width: 100%;
+    min-height: 28px;
+    margin: 0;
+    padding: 0 var(--bivomedia-ml-space-1);
+    border: 0;
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+    transition: background var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-group-header:hover {
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-group-chevron {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    color: var(--bivomedia-ml-icon-quiet);
+    transition: color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-group-header:hover .bivomedia-ml-group-chevron {
+    color: var(--bivomedia-ml-muted);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-group-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--bivomedia-ml-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+// The Folders label is not a button, so it carries the chevron's inset itself
+// and keeps the three group headings on one left edge.
+#bivomedia-ml-sidebar .bivomedia-ml-topbar .bivomedia-ml-group-title {
+    padding-inline-start: calc(12px + var(--bivomedia-ml-space-1) + var(--bivomedia-ml-space-1));
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-utility-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--bivomedia-ml-border-soft);
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: var(--bivomedia-ml-panel);
+    color: var(--bivomedia-ml-muted);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        color var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+        background var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+        border-color var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+    box-shadow: var(--bivomedia-ml-shadow-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-utility-btn-primary {
+    border-color: transparent;
+    background: var(--bivomedia-ml-primary);
+    color: var(--bivomedia-ml-on-primary);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--bivomedia-ml-primary) 16%, transparent);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-utility-btn-primary:hover {
+    border-color: transparent;
+    color: var(--bivomedia-ml-on-primary);
+    background: var(--bivomedia-ml-primary-strong);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-utility-btn:hover {
+    border-color: var(--bivomedia-ml-border);
+    color: var(--bivomedia-ml-text);
+    background: var(--bivomedia-ml-panel-soft);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-utility-btn .bivomedia-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-toolbar {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+    gap: 0;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sort-trigger {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--bivomedia-ml-radius-sm);
+    background: transparent;
+    color: var(--bivomedia-ml-icon-quiet);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        color var(--bivomedia-dur-fast) var(--bivomedia-ease-out),
+        background var(--bivomedia-dur-fast) var(--bivomedia-ease-out);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sort-trigger .bivomedia-icon {
+    width: 15px;
+    height: 15px;
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sort-trigger:hover {
+    background: var(--bivomedia-ml-panel-soft);
+    color: var(--bivomedia-ml-text);
+}
+
+#bivomedia-ml-sidebar .bivomedia-ml-sort-trigger[aria-expanded="true"] {
+    background: var(--bivomedia-ml-primary-soft);
+    color: var(--bivomedia-ml-primary);
+}
